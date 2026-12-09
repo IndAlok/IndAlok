@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">GitHub Snapshot, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 829, Total Commits  : 4555, Total PRs: 124, Total PRs Merged: 100, Merged PRs Percentage: 80.65, Total PRs Reviewed: 4, Total Issues: 6, Contributed to (last year): 25</desc>
+        <desc id="descId">Total Stars Earned: 829, Total Commits  : 4556, Total PRs: 124, Total PRs Merged: 100, Merged PRs Percentage: 80.65, Total PRs Reviewed: 4, Total Issues: 6, Contributed to (last year): 25</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 43.57232520541419;
+        stroke-dashoffset: 43.571090475603135;
       }
     }
   
