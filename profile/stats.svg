@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">GitHub Snapshot, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 830, Total Commits  : 4622, Total PRs: 132, Total PRs Merged: 106, Merged PRs Percentage: 80.30, Total PRs Reviewed: 3, Total Issues: 6, Contributed to (last year): 30</desc>
+        <desc id="descId">Total Stars Earned: 829, Total Commits  : 4622, Total PRs: 133, Total PRs Merged: 106, Merged PRs Percentage: 79.70, Total PRs Reviewed: 3, Total Issues: 6, Contributed to (last year): 31</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 44.43586523022136;
+        stroke-dashoffset: 44.30250607625273;
       }
     }
   
@@ -162,7 +162,7 @@
         x="219.01"
         y="12.5"
         data-testid="stars"
-      >830</text>
+      >829</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
@@ -192,7 +192,7 @@
         x="219.01"
         y="12.5"
         data-testid="prs"
-      >132</text>
+      >133</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
@@ -222,7 +222,7 @@
         x="219.01"
         y="12.5"
         data-testid="prs_merged_percentage"
-      >80.30 %</text>
+      >79.70 %</text>
     </g>
   </g><g transform="translate(0, 125)">
     <g class="stagger" style="animation-delay: 1200ms" transform="translate(25, 0)">
@@ -267,7 +267,7 @@
         x="219.01"
         y="12.5"
         data-testid="contribs"
-      >30</text>
+      >31</text>
     </g>
   </g>
     </svg>
