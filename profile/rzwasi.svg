@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="459" viewBox="-4 -5 648 469" role="img" aria-labelledby="repo-info">
+<title id="repo-info">rzwasi, 12 stars, 1 fork. 38 commits in 30 days on the default branch. latest commit 28 dec 2026.</title>
+<style>
+  text { font: 22px monospace; fill: #fcf8ff }
+  .title { font: bold 32px Arial,sans-serif }
+  .number { font-weight: bold; font-size: 24px }
+  .hint { fill: #dbc9ff }
+  @media (prefers-reduced-motion: no-preference) {
+    .page { animation: drop 6s ease-in-out infinite }
+    .ray { animation: pass 6s linear infinite }
+    .bytes { animation: shine 6s ease-in-out infinite }
+    @keyframes drop { 0%, 12%, 100% { transform: translateY(-10px) } 50%, 76% { transform: translateY(8px) } }
+    @keyframes pass { 0%, 34% { opacity: 0 } 40% { opacity: 1; transform: translateX(0) } 64% { transform: translateX(130px); opacity: 1 } 72%, 100% { opacity: 0; transform: translateX(130px) } }
+    @keyframes shine { 0%, 54%, 100% { opacity: .15 } 68%, 80% { opacity: .58 } }
+  }
+</style>
+<defs>
+  <radialGradient id="bg" cx=".27" cy=".55" r=".83"><stop stop-color="#563b8e"/><stop offset="1" stop-color="#100f23"/></radialGradient>
+  <linearGradient id="sheet" x2="1" y2="1"><stop stop-color="#ceacff"/><stop offset="1" stop-color="#7f77ff"/></linearGradient>
+  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#efe3ff" opacity=".21"/></pattern>
+  <g id="layer" stroke="#e3d5ff" stroke-width="2" stroke-linejoin="round">
+    <path d="M-119 0 0-58 119 0V18L0 76-119 18Z" fill="#534491"/>
+    <path d="M0 58V76L119 18V0Z" fill="#372c75"/>
+    <path d="M-119 0 0-58 119 0 0 58Z" fill="url(#sheet)"/>
+  </g>
+</defs>
+<rect width="640" height="404" rx="20" fill="url(#bg)"/><rect width="640" height="404" rx="20" fill="url(#grid)"/>
+<text x="26" y="43" class="title">rzwasi</text>
+<g font-size="24" font-weight="bold" fill="#f3f5ff">
+  <path d="M317 18l4 8 9 1-6.5 6.5 1.6 9-8.1-4.2-8.1 4.2 1.6-9L304 27l9-1Z" fill="#ffbc87"/>
+  <text class="number" x="342" y="40" id="stars">12</text>
+  <g transform="translate(452 19)" stroke="#b6c3ff" stroke-width="2.5" fill="none">
+    <circle cx="3" cy="3" r="3"/><circle cx="21" cy="3" r="3"/><circle cx="12" cy="22" r="3"/>
+    <path d="M3 6v3q0 3 3 3h12q3 0 3-3V6m-9 6v7"/>
+  </g>
+  <text class="number" x="488" y="40" id="forks">1</text>
+</g>
+<path d="M584 42l22-22m-20 0h20v20" stroke="#bdffec" stroke-width="3" fill="none"/>
+<g transform="translate(169 261)">
+  <use href="#layer"/><use href="#layer" y="-42"/>
+  <g class="page"><use href="#layer" y="-98"/>
+    <g transform="matrix(.96 .47 -.96 .47 0 -98)" fill="#241d4b">
+      <path d="M-30-18h8l5 23 6-23h7l6 23 5-23h8L6 19h-8l-6-22-6 22h-8ZM12 19l10-37h11l10 37h-9l-2-8H22l-2 8Zm12-15h6l-3-13Z"/>
+    </g>
+  </g>
+</g>
+<path d="M293 210h108" fill="none" stroke="#ceb6ff" stroke-width="2" stroke-dasharray="4 5"/>
+<path class="ray" opacity="0" d="M284 205h10v10h-10Z" fill="#ffce91"/>
+<rect x="336" y="127" width="275" height="176" rx="12" fill="#0f0c20" stroke="#b69ef0" stroke-width="2"/>
+<path d="M336 177H611" stroke="#62518a"/>
+<rect class="bytes" x="351" y="190" width="242" height="37" rx="6" fill="#986bcf" opacity=".36"/>
+<text x="358" y="161" class="hint">module.wasm</text>
+<text x="362" y="216" letter-spacing="5">00 61 73 6d</text>
+<text x="362" y="251" letter-spacing="5">01 00 00 00</text>
+<text x="362" y="284" class="hint">WebAssembly v1</text>
+<text x="319" y="375" text-anchor="middle" class="hint">Rizin compiled to WebAssembly</text>
+<path fill="#14192c" d="M0 392h640v47q0 20-20 20H20q-20 0-20-20Z"/>
+<path stroke="#333d58" d="M0 392h640"/>
+<g font-size="21" font-family="monospace" fill="#c6d0e7">
+  <text x="26" y="433" id="commits">38 commits in 30 days</text>
+  <text x="614" y="433" text-anchor="end" id="latest">last · 28 dec 2026</text>
+</g>
+</svg>

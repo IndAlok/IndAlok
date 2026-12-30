@@ -1,12 +1,12 @@
 import { strict as assert } from "node:assert";
 import { readFile, writeFile } from "node:fs/promises";
 
-async function github(query, cursor) {
+async function github(query, variables) {
   assert(process.env.GITHUB_TOKEN, "missing GitHub token");
   const response = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, variables: { cursor } }),
+    body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(20000),
   });
   assert(response.ok, `GitHub API returned ${response.status}`);
@@ -34,7 +34,7 @@ async function repositories() {
   const languages = new Map();
   let cursor = null, stars = 0, forks = 0, count = 0;
   while (true) {
-    const data = await github(query, cursor);
+    const data = await github(query, { cursor });
     const repos = data.user.repositories;
     for (const repo of repos.nodes) {
       stars += repo.stargazerCount;
@@ -69,7 +69,7 @@ async function patches() {
   const merged = [];
   let cursor = null;
   while (true) {
-    const { search } = await github(query, cursor);
+    const { search } = await github(query, { cursor });
     for (const pr of search.nodes) {
       assert(pr.mergedAt && pr.repository.isPrivate === false);
       merged.push(pr);
@@ -126,8 +126,8 @@ const escape = s => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").r
 const text = (x, y, label, style = "", anchor = "start") =>
   `<text x="${x}" y="${y}" class="${style}" text-anchor="${anchor}">${escape(label)}</text>`;
 
-function card(title, desc, content, wide = false) {
-  const [w, h] = wide ? [900, 330] : [440, 240];
+function card(title, desc, content, w = 440, h = 240) {
+  const wide = w > 440;
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 ${w+6} ${h+6}" width="${w}" height="${h}" role="img" aria-labelledby="title desc">
 <title id="title">${escape(title)}</title>
 <desc id="desc">${escape(desc)}</desc>
@@ -254,7 +254,7 @@ ${glint('<rect x="702" y="60" width="115" height="13" rx="2"/>')}
 ${labels.map(label => label.svg).join("\n")}
 ${text(660, 73, "less", "quiet")}
 ${colors.map((color, i) => `<rect x="${702+i*24}" y="60" width="19" height="13" rx="2" fill="${color}"/>`).join("")}
-${text(870, 73, "more", "quiet", "end")}`, true);
+${text(870, 73, "more", "quiet", "end")}`, 900, 330);
 }
 
 function rhythm({ days, weeks }) {
@@ -313,17 +313,33 @@ ${top.map(([name, count],i) => {
 }
 
 async function projectCards() {
-  const data = await github(`query {
-    web: repository(owner: "IndAlok", name: "rzweb") { name isPrivate stargazerCount forkCount }
-    frida: repository(owner: "rizinorg", name: "rz-frida") { name isPrivate stargazerCount forkCount }
-  }`);
+  const since = new Date(Date.now() - 30 * 86400000).toISOString();
+  const data = await github(`query ($since: GitTimestamp!) {
+    web: repository(owner: "IndAlok", name: "rzweb") { ...project }
+    frida: repository(owner: "rizinorg", name: "rz-frida") { ...project }
+    wasm: repository(owner: "IndAlok", name: "rzwasi") { ...project }
+    lens: repository(owner: "IndAlok", name: "require-lens") { ...project }
+  }
+  fragment project on Repository {
+    name isPrivate stargazerCount forkCount
+    defaultBranchRef {
+      target { ... on Commit { committedDate history(first: 1, since: $since) { totalCount } } }
+    }
+  }`, { since });
   const cards = {};
-  for (const { name, isPrivate, stargazerCount, forkCount } of [data.web, data.frida]) {
+  for (const { name, isPrivate, stargazerCount, forkCount, defaultBranchRef } of Object.values(data)) {
     assert.equal(isPrivate, false);
     const original = await readFile(new URL(`../profile/${name}.svg`, import.meta.url), "utf8");
-    const title = `${name}, ${number(stargazerCount)} stars, ${number(forkCount)} forks`;
+    const latest = date({ date: defaultBranchRef.target.committedDate });
+    const commits = defaultBranchRef.target.history.totalCount;
+    const activity = `${number(commits)} commit${commits === 1 ? "" : "s"} in 30 days`;
+    const stars = number(stargazerCount) + (stargazerCount === 1 ? " star" : " stars");
+    const forks = number(forkCount) + (forkCount === 1 ? " fork" : " forks");
+    const title = `${name}, ${stars}, ${forks}. ${activity} on the default branch. latest commit ${latest}.`;
     cards[name] = original
       .replace(/id="repo-info">[^<]*/, `id="repo-info">${title}`)
+      .replace(/id="commits">[^<]*/, `id="commits">${activity}`)
+      .replace(/id="latest">[^<]*/, `id="latest">last · ${latest}`)
       .replace(/id="stars">[^<]*/, `id="stars">${number(stargazerCount)}`)
       .replace(/id="forks">[^<]*/, `id="forks">${number(forkCount)}`);
   }
@@ -352,6 +368,7 @@ async function recentMerges(merged) {
 const [repos, graph, merged, projects] = await Promise.all([
   repositories(), publicCalendar(), patches(), projectCards(),
 ]);
+const city = skyline(merged);
 const cards = {
   ...projects,
   stats: stats(repos, graph),
@@ -359,10 +376,106 @@ const cards = {
   calendar: calendar(graph),
   rhythm: rhythm(graph),
   upstream: upstream(merged),
+  skyline: city.svg,
 };
-const updated = await recentMerges(merged);
+const content = await writing(await recentMerges(merged));
+const station = /(<summary>which stop on the skyline had the most merges\?<\/summary>)[\s\S]*?(?=<\/details>)/;
+assert(station.test(content));
+const updated = content.replace(station, (_, summary) => summary + "\n\n" + city.answer + "\n\n");
 for (const svg of Object.values(cards)) assert(!/undefined|NaN/.test(svg));
 for (const [name, svg] of Object.entries(cards)) {
   await writeFile(new URL(`../profile/${name}.svg`, import.meta.url), svg);
 }
 await writeFile(readme, updated);
+
+function skyline(merged) {
+  const today = new Date();
+  const months = Array.from({ length: 12 }, (_, i) =>
+    new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 11 + i, 1)));
+  const counts = months.map(month =>
+    merged.filter(pr => pr.mergedAt.startsWith(month.toISOString().slice(0, 7))).length);
+  const names = months.map(month =>
+    month.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }).toLowerCase());
+  const max = Math.max(...counts);
+  const colors = [mint, blue, peach];
+  const buildings = counts.map((count, i) => {
+    const x = 42 + i * 69;
+    const y = 182 - Math.round(84 * count / (max || 1));
+    const rows = Math.floor((200 - y) / 9);
+    const windows = Array.from({ length: rows }, (_, row) => {
+      const lights = Array.from({ length: 5 }, (_, col) =>
+        (row * 5 + col + i) % 4 === 0 ? "" : `M${x+6+col*10} ${y+8+row*9}h6v4h-6Z`);
+      return lights.join("");
+    });
+    return `<path d="M${x} 207V${y}h58V207Z" fill="#253151"/>
+<path d="M${x} ${y}h58" stroke="${count ? colors[i%3] : line}" stroke-width="3"/>
+<path d="${windows.join("")}" fill="${count ? colors[i%3] : "#435070"}" opacity=".86"/>
+${text(x+29, y-10, count, "mono percent", "middle")}
+${text(x+29, 248, names[i], "mono", "middle")}`;
+  });
+  const stars = Array.from({ length: 33 }, (_, i) =>
+    `M${42 + i*137%815} ${68 + i*53%75}h2v2h-2Z`).join("");
+  const summary = counts.map((n, i) => names[i] + " " + n).join(", ");
+  const first = months[0];
+  const range = names[0] + " " + first.getUTCFullYear() + " – " + date({ date: today });
+  const busiest = counts.indexOf(max);
+  const month = months[busiest];
+  const start = month.toISOString().slice(0,10);
+  const last = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth()+1, 0));
+  const until = new Date(Math.min(last, today)).toISOString().slice(0,10);
+  const filter = encodeURIComponent(`is:pr is:public author:IndAlok -user:IndAlok merged:${start}..${until}`);
+  const label = month.toLocaleDateString("en-US", {month:"long",year:"numeric",timeZone:"UTC"}).toLowerCase();
+  const answer = max ? `${label} had [${max} merged pull requests](https://github.com/search?type=pullrequests&q=${filter}) in other public repositories.` : "no public merges during this period.";
+  const svg = card("monthly merges", `my pull requests merged into other public repos, ${range}. ${summary}.`, `
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    #train { animation: commute 18s linear -6s infinite }
+    @keyframes commute { from { transform: translateX(-400px) } to { transform: translateX(850px) } }
+  }
+</style>
+${text(30, 43, "monthly merges", "title")}
+${text(870, 41, range, "mono", "end")}
+<path fill="#aec4ff" opacity=".76" d="${stars}"/>
+${buildings.join("\n")}
+<path d="M20 208H880M20 225H880" stroke="#545c86" stroke-width="2"/>
+<clipPath id="tracks"><rect x="20" y="204" width="860" height="22"/></clipPath>
+<g clip-path="url(#tracks)"><g id="train">
+<path d="M118 222v-10h143l12 10Z" fill="#fcb780"/>
+<path d="M122 217h134" stroke="#4b354e" stroke-width="5" stroke-dasharray="7 3"/>
+<path d="M157 211v11m45-11v11m44-11v11" stroke="#212c4c" stroke-width="3"/>
+<path d="M269 218l18 4h-18Z" fill="#fffbd0" opacity=".78"/>
+</g></g>`, 900, 270);
+  return { svg, answer };
+}
+
+async function writing(source) {
+  const section = /^## writing\n[\s\S]*?(?=^## )/m;
+  assert(section.test(source));
+  try {
+    const response = await fetch("https://medium.com/feed/@indalok", { signal: AbortSignal.timeout(12000) });
+    assert(response.ok, `Medium returned ${response.status}`);
+    const xml = await response.text();
+    const entries = [];
+    const topics = {
+      "570c186bfa1a": "rz-frida, week 3 · inspecting a running process",
+      "67d3e4eea88e": "rz-frida, week 2 · connecting to a device",
+      "d3f86aa326d8": "rz-frida, week 1 · building the plugin",
+    };
+    for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+      const url = new URL(item.match(/<link>([^<]+)<\/link>/)[1].split("?")[0]);
+      assert.equal(url.origin, "https://indalok.medium.com");
+      assert(/^\/[a-zA-Z0-9-]+$/.test(url.pathname));
+      const published = item.match(/<pubDate>([^<]+)<\/pubDate>/)[1];
+      const raw = item.match(/<title>([\s\S]*?)<\/title>/)[1].replace(/^<!\[CDATA\[|\]\]>$/g, "");
+      const label = raw.replaceAll("&amp;", "&").replace(/[^\p{L}\p{N} .,:'’-]/gu, c => `&#${c.codePointAt(0)};`);
+      entries.push({ date: new Date(published).toISOString(), title: topics[url.pathname.slice(-12)] || label, link: url.href });
+    }
+    assert(entries.length > 0, "empty Medium feed");
+    entries.sort((a, b) => b.date.localeCompare(a.date));
+    const lines = entries.slice(0, 3).map(item => `- \`${date(item)}\` [${item.title}](${item.link})`);
+    return source.replace(section, () => "## writing\n\n" + lines.join("\n") + "\n\n[all articles and CTF write-ups](https://indalok.github.io/writing/)\n\n");
+  } catch (error) {
+    console.warn("keeping published articles from the last refresh", error.message);
+    return source;
+  }
+}

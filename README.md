@@ -1,4 +1,9 @@
-[![Alok Kumar Mishra · IIIT Jabalpur, India](./profile/cover.svg)](https://indalok.github.io/)
+<a href="https://indalok.github.io/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cover-day.svg">
+    <img width="100%" src="./profile/cover.svg" alt="Alok Kumar Mishra, IndAlok. RzWeb, rz-frida and Google Summer of Code 2026.">
+  </picture>
+</a>
 
 <p align="center">
   <a href="https://indalok.github.io/"><img alt="portfolio" src="./profile/portfolio.svg"></a>
@@ -11,18 +16,54 @@
 
 I work on Rizin and build tools for taking software apart. I study at IIIT Jabalpur and teach maths with Jagrati.
 
-## try my work
+## tools I build
 
 <p align="center">
   <a href="https://rizin.pages.dev/"><img width="398" src="./profile/rzweb.svg" alt="launch RzWeb and explore a control flow graph"></a>
   <a href="https://github.com/rizinorg/rz-frida"><img width="398" src="./profile/rz-frida.svg" alt="rz-frida importing Android classes"></a>
 </p>
 
-[**RzWeb**](https://rizin.pages.dev/) runs Rizin in your browser. follow a branch and read the decompiled code beside it. [source](https://github.com/IndAlok/rzweb) · [WebAssembly build](https://github.com/IndAlok/rzwasi)
+[RzWeb](https://rizin.pages.dev/) runs Rizin in your browser. follow a branch and read the decompiled code beside it. [source](https://github.com/IndAlok/rzweb)
 
-I built [**rz-frida**](https://github.com/rizinorg/rz-frida) during Google Summer of Code 2026. it imports live Android classes into Rizin so you can compare them with the ones in the APK. [final write-up](https://gist.github.com/IndAlok/432d2b4a60a1a93decc745d54e433cf6)
+I built [rz-frida](https://github.com/rizinorg/rz-frida) for Google Summer of Code 2026. it imports live Android classes into Rizin so you can compare them with the ones in the APK. [final write-up](https://gist.github.com/IndAlok/432d2b4a60a1a93decc745d54e433cf6)
 
-[**Require Lens**](https://github.com/IndAlok/require-lens) shows which file Lua picks for a module. In the [LPeg demo](https://github.com/IndAlok/require-lens/blob/main/docs/demo.md), Lua 5.4 finds a library built for 5.3.
+<p align="center">
+  <a href="https://github.com/IndAlok/rzwasi"><img width="398" src="./profile/rzwasi.svg" alt="rzwasi, the WebAssembly build of Rizin behind RzWeb"></a>
+  <a href="https://github.com/IndAlok/require-lens"><img width="398" src="./profile/require-lens.svg" alt="Require Lens traces how Lua chooses a module"></a>
+</p>
+
+[rzwasi](https://github.com/IndAlok/rzwasi) is the WebAssembly build behind RzWeb. [download a nightly build](https://github.com/IndAlok/rzwasi/releases/tag/nightly)
+
+[Require Lens](https://github.com/IndAlok/require-lens) shows which file Lua picks for a module. in the [LPeg demo](https://github.com/IndAlok/require-lens/blob/main/docs/demo.md), Lua 5.4 finds a library built for 5.3.
+
+<details>
+<summary>can you read the eight bytes on the rzwasi card?</summary>
+
+`00 61 73 6d 01 00 00 00`
+
+<details>
+<summary>hint</summary>
+
+read bytes two to four as ASCII. read the last four as one little-endian integer.
+
+</details>
+
+<details>
+<summary>check your answer</summary>
+
+the first four spell `\0asm`. the next four give version 1. that’s a complete, empty WebAssembly module.
+
+[try a module that adds two numbers](https://indalok.github.io/#playground)
+
+</details>
+</details>
+
+<details>
+<summary>why can a Lua module fail after the loader finds it?</summary>
+
+the path can point to the right filename but the wrong binary. in the example above, the shared library expects symbols from Lua 5.3 and the interpreter is running 5.4. [follow the search order](https://github.com/IndAlok/require-lens/blob/main/docs/demo.md)
+
+</details>
 
 ## recently merged
 
@@ -30,13 +71,22 @@ I built [**rz-frida**](https://github.com/rizinorg/rz-frida) during Google Summe
 - `19 dec 2026` [IND-Anshuman/santa-shuffle#4](https://github.com/IND-Anshuman/santa-shuffle/pull/4) · add shipment verification and first-launch guide
 - `16 dec 2026` [source-academy/docs#113](https://github.com/source-academy/docs/pull/113) · add repo comment metrics
 
-## patches and reports
+## how I got here
 
-- I benchmarked Rizin on 32 WebAssembly modules. On one of them, `dotnet.wasm`, the baseline timed out at 600 seconds. My [patch](https://github.com/rizinorg/rizin/pull/6891) took a median of [7.74 seconds over ten runs](https://github.com/IndAlok/wasm-analysis-artifact/blob/127e76592d4fbd10bca8d46738bd1cdc21e31d50/stats10.md#L31).
-- I fixed a [loop in Rizin’s ELF parser](https://github.com/rizinorg/rizin/pull/5531) and added the [file that triggered it](https://github.com/rizinorg/rizin-testbins/pull/214) to the test suite.
-- I reported issues in DigiLocker’s Android app. The team listed me under [community contributions](https://www.digilocker.gov.in/web/about/credits).
+- `feb 2024` I started contributing to [understand-smali](https://github.com/AbhiTheModder/understand-smali/pull/1).
+- `feb–apr 2025` I reported issues in DigiLocker’s Android app. the team listed me under [community contributions](https://www.digilocker.gov.in/web/about/credits).
+- `nov 2025` I fixed a [loop in Rizin’s ELF parser](https://github.com/rizinorg/rizin/pull/5531) and added the [file that triggered it](https://github.com/rizinorg/rizin-testbins/pull/214).
+- `oct 2026` I benchmarked Rizin on 32 WebAssembly modules. on `dotnet.wasm`, the baseline timed out at 600 seconds. my [patch](https://github.com/rizinorg/rizin/pull/6891) took a median of [7.74 seconds over ten runs](https://github.com/IndAlok/wasm-analysis-artifact/blob/127e76592d4fbd10bca8d46738bd1cdc21e31d50/stats10.md#L31).
 
-[more projects](https://indalok.github.io/projects/) · [open source](https://indalok.github.io/contributions/) · [CTF write-ups](https://indalok.github.io/writing/)
+[more projects](https://indalok.github.io/projects/) · [research](https://indalok.github.io/research/) · [open source](https://indalok.github.io/contributions/)
+
+## writing
+
+- `14 jun 2026` [rz-frida, week 3 · inspecting a running process](https://indalok.medium.com/gsoc-rizin-week-3-570c186bfa1a)
+- `14 jun 2026` [rz-frida, week 2 · connecting to a device](https://indalok.medium.com/gsoc-rizin-week-2-67d3e4eea88e)
+- `31 may 2026` [rz-frida, week 1 · building the plugin](https://indalok.medium.com/gsoc-rizin-week-1-d3f86aa326d8)
+
+[all articles and CTF write-ups](https://indalok.github.io/writing/)
 
 ## languages and tools
 
@@ -47,6 +97,15 @@ I built [**rz-frida**](https://github.com/rizinorg/rz-frida) during Google Summe
 
 ## on GitHub
 
+[![my pull requests merged into other public repositories by month, including this month so far](./profile/skyline.svg)](https://indalok.github.io/contributions/)
+
+<details>
+<summary>which stop on the skyline had the most merges?</summary>
+
+august 2026 had [14 merged pull requests](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Apublic%20author%3AIndAlok%20-user%3AIndAlok%20merged%3A2026-08-01..2026-08-31) in other public repositories.
+
+</details>
+
 <p align="center">
   <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/stats.svg" alt="public repositories, stars, forks and followers"></a>
   <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/languages.svg" alt="languages by bytes across my public repositories, excluding forks"></a>
@@ -55,3 +114,13 @@ I built [**rz-frida**](https://github.com/rizinorg/rz-frida) during Google Summe
 </p>
 
 [![a year of contributions, grouped by week](./profile/calendar.svg)](https://github.com/IndAlok?tab=overview)
+
+
+<details>
+<summary>what the numbers count</summary>
+
+[the daily refresh](https://github.com/IndAlok/IndAlok/actions/workflows/readme-cards.yml) runs at 02:23 UTC. the project cards count commits by everyone on the default branch over the last 30 days. stars, forks and language bytes in the overview cover my public repositories, excluding forks.
+
+the skyline counts my merged pull requests in other public repositories, by month in UTC. the streaks and calendar use the same dates as my public GitHub graph. the writing links come from [my Medium feed](https://medium.com/feed/@indalok).
+
+</details>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="459" viewBox="-4 -5 648 469" role="img" aria-labelledby="repo-info">
+<title id="repo-info">require-lens, 1 star, 0 forks. 39 commits in 30 days on the default branch. latest commit 28 dec 2026.</title>
+<style>
+  text { font: 22px monospace; fill: #fff1de }
+  .title { font: bold 32px Arial,sans-serif }
+  .number { font-weight: bold; font-size: 24px }
+  .dim { fill: #debfc3 }
+  @media (prefers-reduced-motion: no-preference) {
+    .glass { animation: inspect 8s ease-in-out infinite }
+    .hit { animation: found 8s ease-in-out infinite }
+    @keyframes inspect { 0%, 18%, 100% { transform: translate(-72px,-92px) } 31%, 44% { transform: translate(12px,-46px) } 58%, 85% { transform: translate(0,0) } }
+    @keyframes found { 0%, 46%, 100% { opacity: .15 } 59%, 84% { opacity: .72 } }
+  }
+</style>
+<defs>
+  <radialGradient id="bg" cx=".72" cy=".68" r=".75"><stop stop-color="#934932"/><stop offset="1" stop-color="#211323"/></radialGradient>
+  <linearGradient id="brass"><stop stop-color="#ffbe80"/><stop offset=".42" stop-color="#fff2d9"/><stop offset="1" stop-color="#ed9f68"/></linearGradient>
+  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffcead" opacity=".19"/></pattern>
+</defs>
+<rect width="640" height="404" rx="20" fill="url(#bg)"/><rect width="640" height="404" rx="20" fill="url(#grid)"/>
+<text x="26" y="43" class="title">Require Lens</text>
+<g font-size="24" font-weight="bold" fill="#f3f5ff">
+  <path d="M317 18l4 8 9 1-6.5 6.5 1.6 9-8.1-4.2-8.1 4.2 1.6-9L304 27l9-1Z" fill="#ffbc87"/>
+  <text class="number" x="342" y="40" id="stars">1</text>
+  <g transform="translate(452 19)" stroke="#b6c3ff" stroke-width="2.5" fill="none">
+    <circle cx="3" cy="3" r="3"/><circle cx="21" cy="3" r="3"/><circle cx="12" cy="22" r="3"/>
+    <path d="M3 6v3q0 3 3 3h12q3 0 3-3V6m-9 6v7"/>
+  </g>
+  <text class="number" x="488" y="40" id="forks">0</text>
+</g>
+<path d="M584 42l22-22m-20 0h20v20" stroke="#bdffec" stroke-width="3" fill="none"/>
+<rect x="39" y="102" width="502" height="216" rx="14" fill="#191321" stroke="#db9160" stroke-width="2"/>
+<path d="M39 162H541" stroke="#764c41" stroke-width="1.5"/>
+<text x="64" y="141"><tspan fill="#ffbf85">require</tspan>("lpeg")</text>
+<rect class="hit" x="56" y="261" width="460" height="40" fill="#954d32" opacity=".55" rx="5"/>
+<text x="66" y="201" class="dim">01  ./lpeg.lua</text>
+<text x="66" y="247" class="dim">02  ./lpeg/init.lua</text>
+<text x="66" y="292" font-weight="bold">03  /lua/5.3/lpeg.so</text>
+<g class="glass">
+  <path d="M494 297l64 56" stroke="#27182c" stroke-width="26" stroke-linecap="round"/>
+  <path d="M496 296l65 56" stroke="url(#brass)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="449" cy="257" r="63" fill="#332337" fill-opacity=".65" stroke="url(#brass)" stroke-width="10"/>
+  <path d="M407 240q10-26 34-28" stroke="#fff3d7" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="448" y="269" text-anchor="middle" style="font-size:34px;fill:#ffcc94">.so</text>
+</g>
+<text x="52" y="375" fill="#ffb985">trace Lua’s module search</text>
+<path fill="#14192c" d="M0 392h640v47q0 20-20 20H20q-20 0-20-20Z"/>
+<path stroke="#333d58" d="M0 392h640"/>
+<g font-size="21" font-family="monospace" fill="#c6d0e7">
+  <text x="26" y="433" id="commits">39 commits in 30 days</text>
+  <text x="614" y="433" text-anchor="end" id="latest">last · 28 dec 2026</text>
+</g>
+</svg>
