@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 240" width="440" height="240" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 446 246" width="440" height="240" role="img" aria-labelledby="title desc">
 <title id="title">GitHub activity</title>
-<desc id="desc">830 stars, 82 forks, 70 followers, 876 contributions. stars and forks across public, non-fork repositories. weekly contributions over the last year.</desc>
+<desc id="desc">830 stars, 82 forks, 70 followers, 17 public repos. stars and forks across public, non-fork repositories. weekly contributions over the last year.</desc>
 <style>
   text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #edf5fb }
   .title { font-weight: 650; font-size: 21px; letter-spacing: -.5px }
   .metric { font-weight: 650; font-size: 31px; letter-spacing: -1px }
-  .quiet { fill: #a2b4c8; font-size: 15px }
-  .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #a2b4c8 }
+  .quiet { fill: #adb8d0; font-size: 15px }
+  .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #adb8d0 }
   .percent { fill: #edf5fb; font-size: 16px }
   .glint { opacity: 0 }
   @media (prefers-reduced-motion: no-preference) {
@@ -25,21 +25,21 @@
 <defs>
   <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="439" height="239" rx="16" fill="#080d14" stroke="#26313c"/>
+<rect x=".5" y=".5" width="439" height="239" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
 
 <text x="24" y="38" class="title" text-anchor="start">GitHub activity</text>
 <text x="416" y="37" class="mono" text-anchor="end">30 dec 2026</text>
 <text x="24" y="85" class="metric" text-anchor="start">830</text><text x="24" y="108" class="quiet" text-anchor="start">stars</text>
 <text x="113" y="85" class="metric" text-anchor="start">82</text><text x="113" y="108" class="quiet" text-anchor="start">forks</text>
 <text x="197" y="85" class="metric" text-anchor="start">70</text><text x="197" y="108" class="quiet" text-anchor="start">followers</text>
-<text x="307" y="85" class="metric" text-anchor="start">876</text><text x="307" y="108" class="quiet" text-anchor="start">contributions</text>
-<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5affcd" stop-opacity=".42"/><stop offset="1" stop-color="#5affcd" stop-opacity=".03"/></linearGradient></defs>
-<path d="M24 138H416M24 169H416M24 199H416" fill="none" stroke="#26313c" stroke-dasharray="3 4"/>
+<text x="307" y="85" class="metric" text-anchor="start">17</text><text x="307" y="108" class="quiet" text-anchor="start">public repos</text>
+<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#84e6c0" stop-opacity=".42"/><stop offset="1" stop-color="#84e6c0" stop-opacity=".03"/></linearGradient></defs>
+<path d="M24 138H416M24 169H416M24 199H416" fill="none" stroke="#2a304a" stroke-dasharray="3 4"/>
 <g class="chart"><path d="M24,171L32,189L39,170L47,179L54,184L62,180L69,198L77,197L84,197L92,196L99,196L107,191L114,193L122,163L130,192L137,188L145,198L152,197L160,194L167,187L175,195L182,194L190,193L197,195L205,194L212,188L220,195L228,196L235,197L243,196L250,197L258,184L265,180L273,175L280,187L288,179L295,197L303,197L310,198L318,191L326,191L333,186L341,189L348,183L356,196L363,198L371,198L378,198L386,187L393,136L401,183L408,182L416,142V199H24Z" fill="url(#area)"/>
-<path d="M24,171L32,189L39,170L47,179L54,184L62,180L69,198L77,197L84,197L92,196L99,196L107,191L114,193L122,163L130,192L137,188L145,198L152,197L160,194L167,187L175,195L182,194L190,193L197,195L205,194L212,188L220,195L228,196L235,197L243,196L250,197L258,184L265,180L273,175L280,187L288,179L295,197L303,197L310,198L318,191L326,191L333,186L341,189L348,183L356,196L363,198L371,198L378,198L386,187L393,136L401,183L408,182L416,142" fill="none" stroke="#5affcd" stroke-width="2" stroke-linejoin="round"/>
+<path d="M24,171L32,189L39,170L47,179L54,184L62,180L69,198L77,197L84,197L92,196L99,196L107,191L114,193L122,163L130,192L137,188L145,198L152,197L160,194L167,187L175,195L182,194L190,193L197,195L205,194L212,188L220,195L228,196L235,197L243,196L250,197L258,184L265,180L273,175L280,187L288,179L295,197L303,197L310,198L318,191L326,191L333,186L341,189L348,183L356,196L363,198L371,198L378,198L386,187L393,136L401,183L408,182L416,142" fill="none" stroke="#84e6c0" stroke-width="2" stroke-linejoin="round"/>
 <clipPath id="trace"><path d="M24,171L32,189L39,170L47,179L54,184L62,180L69,198L77,197L84,197L92,196L99,196L107,191L114,193L122,163L130,192L137,188L145,198L152,197L160,194L167,187L175,195L182,194L190,193L197,195L205,194L212,188L220,195L228,196L235,197L243,196L250,197L258,184L265,180L273,175L280,187L288,179L295,197L303,197L310,198L318,191L326,191L333,186L341,189L348,183L356,196L363,198L371,198L378,198L386,187L393,136L401,183L408,182L416,142V199H24Z"/></clipPath>
 <g clip-path="url(#trace)"><rect class="glint" width="140" height="330" fill="url(#shine)"/></g>
-<circle cx="416" cy="142" r="3" fill="#5affcd"/></g>
+<circle cx="416" cy="142" r="3" fill="#84e6c0"/></g>
 <text x="24" y="222" class="quiet" text-anchor="start">weekly contributions</text>
 <text x="416" y="222" class="mono" text-anchor="end">last year</text>
 </svg>

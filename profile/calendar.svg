@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 330" width="900" height="330" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 906 336" width="900" height="330" role="img" aria-labelledby="title desc">
 <title id="title">876 contributions</title>
 <desc id="desc">28 dec 2025 – 30 dec 2026. 171 active days. peak of 81 contributions in a day.</desc>
 <style>
   text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #edf5fb }
   .title { font-weight: 650; font-size: 25px; letter-spacing: -.5px }
   .metric { font-weight: 650; font-size: 31px; letter-spacing: -1px }
-  .quiet { fill: #a2b4c8; font-size: 15px }
-  .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #a2b4c8 }
+  .quiet { fill: #adb8d0; font-size: 15px }
+  .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #adb8d0 }
   .percent { fill: #edf5fb; font-size: 16px }
   .glint { opacity: 0 }
   @media (prefers-reduced-motion: no-preference) {
@@ -25,102 +25,102 @@
 <defs>
   <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="899" height="329" rx="16" fill="#080d14" stroke="#26313c"/>
+<rect x=".5" y=".5" width="899" height="329" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
 
 <text x="30" y="46" class="title" text-anchor="start">876 contributions</text>
 <text x="30" y="73" class="mono" text-anchor="start">28 dec 2025 – 30 dec 2026</text>
 <text x="870" y="44" class="mono" text-anchor="end">171 active days</text>
-<defs><g id="b0-3" fill="#243441" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v3l-14-1Z" fill="#17232e"/>
-<path d="M-2 11L14 1v3l-16 10Z" fill="#1e2c38"/>
+<defs><g id="b0-3" fill="#26304d" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v3l-14-1Z" fill="#161c30"/>
+<path d="M-2 11L14 1v3l-16 10Z" fill="#20263e"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b2-26" fill="#148883" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v26l-14-1Z" fill="#10534f"/>
-<path d="M-2 11L14 1v26l-16 10Z" fill="#126f6b"/>
+<g id="b2-26" fill="#8290ec" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v26l-14-1Z" fill="#3b488c"/>
+<path d="M-2 11L14 1v26l-16 10Z" fill="#5666c0"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b1-24" fill="#155768" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v24l-14-1Z" fill="#0f3744"/>
-<path d="M-2 11L14 1v24l-16 10Z" fill="#124958"/>
+<g id="b1-24" fill="#4958a0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v24l-14-1Z" fill="#242d59"/>
+<path d="M-2 11L14 1v24l-16 10Z" fill="#344080"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b3-34" fill="#22c6a0" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v34l-14-1Z" fill="#127261"/>
-<path d="M-2 11L14 1v34l-16 10Z" fill="#1b9e80"/>
+<g id="b3-34" fill="#84e6c0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v34l-14-1Z" fill="#246662"/>
+<path d="M-2 11L14 1v34l-16 10Z" fill="#43a398"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b3-37" fill="#22c6a0" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v37l-14-1Z" fill="#127261"/>
-<path d="M-2 11L14 1v37l-16 10Z" fill="#1b9e80"/>
+<g id="b3-37" fill="#84e6c0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v37l-14-1Z" fill="#246662"/>
+<path d="M-2 11L14 1v37l-16 10Z" fill="#43a398"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b1-15" fill="#155768" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v15l-14-1Z" fill="#0f3744"/>
-<path d="M-2 11L14 1v15l-16 10Z" fill="#124958"/>
+<g id="b1-15" fill="#4958a0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v15l-14-1Z" fill="#242d59"/>
+<path d="M-2 11L14 1v15l-16 10Z" fill="#344080"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b1-12" fill="#155768" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v12l-14-1Z" fill="#0f3744"/>
-<path d="M-2 11L14 1v12l-16 10Z" fill="#124958"/>
+<g id="b1-12" fill="#4958a0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v12l-14-1Z" fill="#242d59"/>
+<path d="M-2 11L14 1v12l-16 10Z" fill="#344080"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b1-22" fill="#155768" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v22l-14-1Z" fill="#0f3744"/>
-<path d="M-2 11L14 1v22l-16 10Z" fill="#124958"/>
+<g id="b1-22" fill="#4958a0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v22l-14-1Z" fill="#242d59"/>
+<path d="M-2 11L14 1v22l-16 10Z" fill="#344080"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b1-18" fill="#155768" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v18l-14-1Z" fill="#0f3744"/>
-<path d="M-2 11L14 1v18l-16 10Z" fill="#124958"/>
+<g id="b1-18" fill="#4958a0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v18l-14-1Z" fill="#242d59"/>
+<path d="M-2 11L14 1v18l-16 10Z" fill="#344080"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b1-20" fill="#155768" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v20l-14-1Z" fill="#0f3744"/>
-<path d="M-2 11L14 1v20l-16 10Z" fill="#124958"/>
+<g id="b1-20" fill="#4958a0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v20l-14-1Z" fill="#242d59"/>
+<path d="M-2 11L14 1v20l-16 10Z" fill="#344080"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b4-42" fill="#5affcd" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v42l-14-1Z" fill="#258e78"/>
-<path d="M-2 11L14 1v42l-16 10Z" fill="#48cca5"/>
+<g id="b4-42" fill="#ffbc87" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v42l-14-1Z" fill="#955453"/>
+<path d="M-2 11L14 1v42l-16 10Z" fill="#ca806b"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b2-32" fill="#148883" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v32l-14-1Z" fill="#10534f"/>
-<path d="M-2 11L14 1v32l-16 10Z" fill="#126f6b"/>
+<g id="b2-32" fill="#8290ec" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v32l-14-1Z" fill="#3b488c"/>
+<path d="M-2 11L14 1v32l-16 10Z" fill="#5666c0"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b3-39" fill="#22c6a0" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v39l-14-1Z" fill="#127261"/>
-<path d="M-2 11L14 1v39l-16 10Z" fill="#1b9e80"/>
+<g id="b3-39" fill="#84e6c0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v39l-14-1Z" fill="#246662"/>
+<path d="M-2 11L14 1v39l-16 10Z" fill="#43a398"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b3-38" fill="#22c6a0" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v38l-14-1Z" fill="#127261"/>
-<path d="M-2 11L14 1v38l-16 10Z" fill="#1b9e80"/>
+<g id="b3-38" fill="#84e6c0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v38l-14-1Z" fill="#246662"/>
+<path d="M-2 11L14 1v38l-16 10Z" fill="#43a398"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b4-45" fill="#5affcd" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v45l-14-1Z" fill="#258e78"/>
-<path d="M-2 11L14 1v45l-16 10Z" fill="#48cca5"/>
+<g id="b4-45" fill="#ffbc87" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v45l-14-1Z" fill="#955453"/>
+<path d="M-2 11L14 1v45l-16 10Z" fill="#ca806b"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b4-46" fill="#5affcd" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v46l-14-1Z" fill="#258e78"/>
-<path d="M-2 11L14 1v46l-16 10Z" fill="#48cca5"/>
+<g id="b4-46" fill="#ffbc87" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v46l-14-1Z" fill="#955453"/>
+<path d="M-2 11L14 1v46l-16 10Z" fill="#ca806b"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b2-30" fill="#148883" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v30l-14-1Z" fill="#10534f"/>
-<path d="M-2 11L14 1v30l-16 10Z" fill="#126f6b"/>
+<g id="b2-30" fill="#8290ec" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v30l-14-1Z" fill="#3b488c"/>
+<path d="M-2 11L14 1v30l-16 10Z" fill="#5666c0"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b2-28" fill="#148883" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v28l-14-1Z" fill="#10534f"/>
-<path d="M-2 11L14 1v28l-16 10Z" fill="#126f6b"/>
+<g id="b2-28" fill="#8290ec" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v28l-14-1Z" fill="#3b488c"/>
+<path d="M-2 11L14 1v28l-16 10Z" fill="#5666c0"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b2-29" fill="#148883" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v29l-14-1Z" fill="#10534f"/>
-<path d="M-2 11L14 1v29l-16 10Z" fill="#126f6b"/>
+<g id="b2-29" fill="#8290ec" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v29l-14-1Z" fill="#3b488c"/>
+<path d="M-2 11L14 1v29l-16 10Z" fill="#5666c0"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b3-40" fill="#22c6a0" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v40l-14-1Z" fill="#127261"/>
-<path d="M-2 11L14 1v40l-16 10Z" fill="#1b9e80"/>
+<g id="b3-40" fill="#84e6c0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v40l-14-1Z" fill="#246662"/>
+<path d="M-2 11L14 1v40l-16 10Z" fill="#43a398"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b4-43" fill="#5affcd" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v43l-14-1Z" fill="#258e78"/>
-<path d="M-2 11L14 1v43l-16 10Z" fill="#48cca5"/>
+<g id="b4-43" fill="#ffbc87" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v43l-14-1Z" fill="#955453"/>
+<path d="M-2 11L14 1v43l-16 10Z" fill="#ca806b"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b4-56" fill="#5affcd" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v56l-14-1Z" fill="#258e78"/>
-<path d="M-2 11L14 1v56l-16 10Z" fill="#48cca5"/>
+<g id="b4-56" fill="#ffbc87" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v56l-14-1Z" fill="#955453"/>
+<path d="M-2 11L14 1v56l-16 10Z" fill="#ca806b"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g>
-<g id="b4-81" fill="#5affcd" stroke="#080d14" stroke-width=".55">
-<path d="M-16 10l14 1v81l-14-1Z" fill="#258e78"/>
-<path d="M-2 11L14 1v81l-16 10Z" fill="#48cca5"/>
+<g id="b4-81" fill="#ffbc87" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v81l-14-1Z" fill="#955453"/>
+<path d="M-2 11L14 1v81l-16 10Z" fill="#ca806b"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g></defs>
 <g class="week" style="animation-delay:0ms">
 <use xlink:href="#b0-3" x="136" y="148"/>
@@ -611,6 +611,6 @@
 <text x="651" y="289" class="mono" text-anchor="middle">nov</text>
 <text x="707" y="293" class="mono" text-anchor="middle">dec</text>
 <text x="660" y="73" class="quiet" text-anchor="start">less</text>
-<rect x="702" y="60" width="19" height="13" rx="2" fill="#243441"/><rect x="726" y="60" width="19" height="13" rx="2" fill="#155768"/><rect x="750" y="60" width="19" height="13" rx="2" fill="#148883"/><rect x="774" y="60" width="19" height="13" rx="2" fill="#22c6a0"/><rect x="798" y="60" width="19" height="13" rx="2" fill="#5affcd"/>
+<rect x="702" y="60" width="19" height="13" rx="2" fill="#26304d"/><rect x="726" y="60" width="19" height="13" rx="2" fill="#4958a0"/><rect x="750" y="60" width="19" height="13" rx="2" fill="#8290ec"/><rect x="774" y="60" width="19" height="13" rx="2" fill="#84e6c0"/><rect x="798" y="60" width="19" height="13" rx="2" fill="#ffbc87"/>
 <text x="870" y="73" class="quiet" text-anchor="end">more</text>
 </svg>

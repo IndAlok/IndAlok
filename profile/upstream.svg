@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 446 246" width="440" height="240" role="img" aria-labelledby="title desc">
+<title id="title">merged pull requests</title>
+<desc id="desc">72 merged into 21 public repos outside my account. rizinorg/rz-frida 21, rizinorg/rizin 19, AbhiTheModder/understand-smali 9, rizinorg/rz-silhouette 3.</desc>
+<style>
+  text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #edf5fb }
+  .title { font-weight: 650; font-size: 21px; letter-spacing: -.5px }
+  .metric { font-weight: 650; font-size: 31px; letter-spacing: -1px }
+  .quiet { fill: #adb8d0; font-size: 15px }
+  .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #adb8d0 }
+  .percent { fill: #edf5fb; font-size: 16px }
+  .glint { opacity: 0 }
+  @media (prefers-reduced-motion: no-preference) {
+    .glint { animation: scan 9s ease-in-out infinite }
+    .chart, .bar { animation: rise .7s ease-out }
+    .week { animation: settle 10s ease-in-out infinite }
+    @keyframes rise { from { opacity: .65; transform: translateY(3px) } }
+    @keyframes settle { 0%, 12%, 100% { transform: none } 6% { transform: translateY(-4px) } }
+    @keyframes scan {
+      0% { transform: translateX(-140px); opacity: 0 }
+      8%, 40% { opacity: .75 }
+      48%, 100% { transform: translateX(440px); opacity: 0 }
+    }
+  }
+</style>
+<defs>
+  <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x=".5" y=".5" width="439" height="239" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
+
+<text x="24" y="38" class="title" text-anchor="start">merged pull requests</text>
+<text x="416" y="37" class="mono" text-anchor="end">all time</text>
+<text x="24" y="74" class="quiet" text-anchor="start">72 PRs in 21 public repos outside my account</text>
+<path d="M24 89H416" stroke="#2a304a"/>
+<g class="bar"><rect x="214" y="108" width="163" height="9" rx="3" fill="#ffbc87"/>
+<rect x="214" y="139" width="147" height="9" rx="3" fill="#a4afff"/>
+<rect x="214" y="170" width="70" height="9" rx="3" fill="#84e6c0"/>
+<rect x="214" y="201" width="23" height="9" rx="3" fill="#c8b5ff"/></g>
+<clipPath id="trace"><rect x="214" y="108" width="163" height="9" rx="3" fill="#ffbc87"/><rect x="214" y="139" width="147" height="9" rx="3" fill="#a4afff"/><rect x="214" y="170" width="70" height="9" rx="3" fill="#84e6c0"/><rect x="214" y="201" width="23" height="9" rx="3" fill="#c8b5ff"/></clipPath>
+<g clip-path="url(#trace)"><rect class="glint" width="140" height="330" fill="url(#shine)"/></g>
+<text x="24" y="118" class="" text-anchor="start">rz-frida</text><text x="416" y="118" class="mono percent" text-anchor="end">21</text>
+<text x="24" y="149" class="" text-anchor="start">rizin</text><text x="416" y="149" class="mono percent" text-anchor="end">19</text>
+<text x="24" y="180" class="" text-anchor="start">understand-smali</text><text x="416" y="180" class="mono percent" text-anchor="end">9</text>
+<text x="24" y="211" class="" text-anchor="start">rz-silhouette</text><text x="416" y="211" class="mono percent" text-anchor="end">3</text>
+</svg>

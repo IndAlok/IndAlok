@@ -1,24 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="0 0 640 404" color="#f1f6ff" font-size="21" font-family="monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="-4 -5 648 414" role="img" aria-labelledby="repo-info" color="#f1f6ff" font-size="21" font-family="monospace">
+<title id="repo-info">rz-frida, 2 stars, 3 forks</title>
 <style>@media (prefers-reduced-motion: no-preference) {
-    .branch { animation: branch 3s linear infinite }
-    .match { animation: match 3s infinite }
     .scan { animation: scan 3.6s ease-in-out infinite alternate }
     .send { animation: send 1.2s linear infinite }
-    .stream { animation: stream 7.2s infinite }
-    .decision { animation: decision 3.6s linear infinite }
-    .stamp { transform-origin: 451px 270px; animation: stamp 3.6s infinite }
-
-  }
-  @keyframes branch {
-    0%, 75%, 100% { opacity: 0 }
-    10% { transform: translateY(0); opacity: 1 }
-    20% { transform: translateY(36px) }
-    60% { transform: translate(163px, 36px) }
-    70% { transform: translate(163px, 74px); opacity: 1 }
-  }
-  @keyframes match {
-    0%, 66%, 100% { opacity: .04 }
-    74% { opacity: .32 }
   }
   @keyframes scan { to { transform: translateY(130px) } }
   @keyframes send {
@@ -27,28 +11,17 @@
     90%, 100% { transform: translateX(62px) }
     100% { opacity: 0 }
   }
-  @keyframes stream {
-    0%, 13% { transform: translateY(0) }
-    16.67%, 30% { transform: translateY(-44px) }
-    33.33%, 46% { transform: translateY(-88px) }
-    50%, 63% { transform: translateY(-132px) }
-    66.67%, 80% { transform: translateY(-176px) }
-    83.33%, 96% { transform: translateY(-220px) }
-    100% { transform: translateY(-264px) }
-  }
-  @keyframes decision {
-    0%, 65%, 100% { opacity: 0 }
-    10% { transform: translateY(0); opacity: 1 }
-    35% { transform: translateY(91px) }
-    60% { transform: translate(177px,91px); opacity: 1 }
-  }
-  @keyframes stamp {
-    0%, 52% { opacity: .28 }
-    54% { transform: scale(1.12) }
-    62%, 93% { opacity: 1; transform: scale(1) }
-  }
 </style>
-<defs><radialGradient id="glow" r=".66"><stop stop-color="#126259"/><stop offset="1" stop-color="#03161c"/></radialGradient><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#dcf5ff" opacity=".22"/></pattern></defs>
+<defs><radialGradient id="glow" r=".66"><stop stop-color="#126259"/><stop offset="1" stop-color="#0b0e1b"/></radialGradient><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#dcf5ff" opacity=".22"/></pattern></defs>
 <rect width="640" height="404" rx="20" fill="url(#glow)"/><rect width="640" height="404" rx="20" fill="url(#grid)"/>
-<text x="26" y="43" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="white">rz-frida</text><path d="M584 42l22-22m-20 0h20v20" stroke="#bdffec" stroke-width="3" fill="none"/>
+<text x="26" y="43" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="white">rz-frida</text><g font-size="24" font-weight="bold" fill="#f3f5ff">
+  <path d="M317 18l4 8 9 1-6.5 6.5 1.6 9-8.1-4.2-8.1 4.2 1.6-9L304 27l9-1Z" fill="#ffbc87"/>
+  <text x="342" y="40" id="stars">2</text>
+  <g transform="translate(452 19)" stroke="#b6c3ff" stroke-width="2.5" fill="none">
+    <circle cx="3" cy="3" r="3"/><circle cx="21" cy="3" r="3"/><circle cx="12" cy="22" r="3"/>
+    <path d="M3 6v3q0 3 3 3h12q3 0 3-3V6m-9 6v7"/>
+  </g>
+  <text x="488" y="40" id="forks">3</text>
+</g>
+<path d="M584 42l22-22m-20 0h20v20" stroke="#bdffec" stroke-width="3" fill="none"/>
 <svg viewBox="0 0 640 400" fill="currentColor" width="560" x="40" height="350" y="44"><defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#175657"></stop><stop offset=".55" stop-color="#062127"></stop><stop offset="1" stop-color="#0c3639"></stop></linearGradient><linearGradient id="bezel" x2=".28" y2="1"><stop stop-color="#b6fff3"></stop><stop offset=".42" stop-color="#286570"></stop><stop offset=".8" stop-color="#58ccc2"></stop><stop offset="1" stop-color="#23505a"></stop></linearGradient><clipPath id="stream"><rect x="300" y="139" width="304" height="176"></rect></clipPath></defs><g transform="rotate(-9 149 200)"><rect x="60" y="42" width="185" height="338" rx="33" fill="#031315" stroke="#1c676a" stroke-width="3"></rect><rect x="55" y="32" width="185" height="338" rx="33" fill="#030e13" stroke="url(#bezel)" stroke-width="5"></rect><rect x="64" y="41" width="167" height="320" rx="25" fill="url(#glass)"></rect><circle cx="147" cy="55" r="6" fill="#02090b"></circle><path d="M119 349h56" stroke="#d8faf7" stroke-width="4" stroke-linecap="round"></path><g stroke="#6afad9" stroke-width="2" fill="#156862"><path transform="translate(0 30)" d="M91 167l56-30 56 30-56 30z"></path><path transform="translate(0 15)" d="M91 167l56-30 56 30-56 30z"></path><path transform="translate(0 0)" d="M91 167l56-30 56 30-56 30z"></path><path d="M91 167l56 30 56-30-56-30z" fill="#76ffda"></path><path d="M147 197v30"></path></g><g class="scan"><rect x="65" y="115" width="165" height="10" fill="#70ffe2" opacity=".15"></rect><path d="M65 125h165" stroke="#adfff2" stroke-width="2"></path></g><text x="147" y="286" text-anchor="middle" fill="#94fce8">android</text></g><path d="M238 201h62" stroke="#58ffdb" stroke-width="2"></path><circle class="send" cx="238" cy="201" r="5" fill="#befff5"></circle><rect x="300" y="83" width="304" height="232" rx="12" fill="#041517" stroke="#408c8e" stroke-width="2"></rect><circle cx="328" cy="112" r="6" fill="#5affcd"></circle><text x="347" y="119" fill="#5affcd">frida://usb</text><path d="M300 139h304" stroke="#408c8e"></path><g clip-path="url(#stream)"><g class="stream"><text x="322" y="168" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">app.Activity</tspan></text><text x="322" y="212" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">view.Window</tspan></text><text x="322" y="256" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">os.Handler</tspan></text><text x="322" y="300" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">widget.Button</tspan></text><text x="322" y="344" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">view.Menu</tspan></text><text x="322" y="388" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">net.Uri</tspan></text><text x="322" y="432" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">app.Activity</tspan></text><text x="322" y="476" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">view.Window</tspan></text><text x="322" y="520" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">os.Handler</tspan></text><text x="322" y="564" fill="#5affcd">+<tspan x="355" fill="#dbf9f7">widget.Button</tspan></text></g></g></svg></svg>
