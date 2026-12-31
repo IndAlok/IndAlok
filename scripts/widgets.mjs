@@ -31,7 +31,7 @@ async function repositories() {
       }
     }
   }`;
-  const languages = new Map();
+  const languages = new Map(), coverage = new Map();
   let cursor = null, stars = 0, forks = 0, count = 0;
   while (true) {
     const data = await github(query, { cursor });
@@ -43,13 +43,14 @@ async function repositories() {
       const { totalSize, edges } = repo.languages;
       assert.equal(edges.reduce((n, edge) => n + edge.size, 0), totalSize);
       for (const { node, size } of edges) {
+        coverage.set(node.name, (coverage.get(node.name) || 0) + 1);
         languages.set(node.name, (languages.get(node.name) || 0) + size);
       }
     }
     if (!repos.pageInfo.hasNextPage) {
       assert.equal(count, repos.totalCount);
       assert(languages.size > 0 && stars >= 0 && forks >= 0 && data.user.followers.totalCount >= 0);
-      return { count, followers: data.user.followers.totalCount, stars, forks, languages };
+      return { count, followers: data.user.followers.totalCount, stars, forks, languages, coverage };
     }
     cursor = repos.pageInfo.endCursor;
   }
@@ -62,7 +63,7 @@ async function patches() {
       pageInfo { hasNextPage endCursor }
       issueCount
       nodes {
-        ... on PullRequest { title number mergedAt repository { nameWithOwner isPrivate } }
+        ... on PullRequest { title number createdAt mergedAt repository { nameWithOwner isPrivate } }
       }
     }
   }`;
@@ -308,6 +309,64 @@ ${glint(bars.join(""))}
 ${active.map((n,i) => text(52 + i*56, 187 - Math.round(36*n/peak), n, "mono", "middle") + text(52 + i*56, 218, weekdays[i], "quiet", "middle")).join("\n")}`);
 }
 
+function languageReach({ coverage }) {
+  const rows = [...coverage].sort((a,b) => b[1]-a[1]).slice(0,5);
+  return card("language reach", rows.map(([lang,n])=>lang+" in "+n+" repositories").join(", "),
+    text(24,38,"language reach","title")+text(416,37,"public originals","mono","end")+
+    rows.map(([lang,n],i)=>{
+      const y=78+i*32;
+      return text(24,y,lang.slice(0,16))+text(416,y,n+" repos","quiet","end")+
+        `<g class="bar"><rect x="173" y="${y-11}" width="${146*n/rows[0][1]}" height="10" rx="3" fill="${[blue,mint,peach][i%3]}"/></g>`;
+    }).join(""));
+}
+
+function pulse({ days }) {
+  const recent = days.slice(-29,-1);
+  const total = recent.reduce((sum,d)=>sum+d.count,0);
+  const peak = Math.max(1,...recent.map(d=>d.count));
+  return card("last four weeks",total+" contributions in 28 days through "+date(recent.at(-1)),
+    text(24,38,"last four weeks","title")+text(416,37,date(recent.at(-1)),"mono","end")+
+    text(24,86,number(total),"metric")+text(114,85,"public contributions","quiet")+
+    recent.map(({count},i)=>{
+      const h=3+82*count/peak;
+      return `<g class="bar"><rect x="${24+14*i}" y="${196-h}" width="10" height="${h}" rx="2" fill="${count===peak?peach:count?mint:line}"/></g>`;
+    }).join("")+text(24,222,date(recent[0]),"mono")+text(416,222,recent.filter(d=>d.count).length+" active days","mono","end"));
+}
+
+function turnaround(merged) {
+  const groups = [0,0,0,0];
+  for (const pr of merged) {
+    const hours=(Date.parse(pr.mergedAt)-Date.parse(pr.createdAt))/3600000;
+    assert(Number.isFinite(hours) && hours>=0);
+    groups[hours<24?0:hours<168?1:hours<720?2:3]++;
+  }
+  const labels=["under 24 hours","1–6 days","7–29 days","30+ days"];
+  return card("time to merge",labels.map((label,i)=>label+" "+groups[i]).join(", "),
+    text(24,38,"time to merge","title")+text(416,37,"upstream PRs","mono","end")+
+    groups.map((n,i)=>{
+      const y=85+39*i;
+      return text(24,y,labels[i])+text(416,y,n,"percent","end")+
+        `<g class="bar"><rect x="163" y="${y-12}" width="${205*n/Math.max(...groups)}" height="12" rx="4" fill="${[mint,blue,peach,"#c8b5ff"][i]}"/></g>`;
+    }).join(""));
+}
+
+function footprint(merged) {
+  const owners=new Map();
+  for(const pr of merged){
+    const [owner,repo]=pr.repository.nameWithOwner.split("/");
+    if(!owners.has(owner)) owners.set(owner,new Set());
+    owners.get(owner).add(repo);
+  }
+  const rows=[...owners].sort((a,b)=>b[1].size-a[1].size).slice(0,4);
+  return card("across projects",rows.map(([name,set])=>name+" "+set.size+" repositories").join(", "),
+    text(24,38,"across projects","title")+text(416,37,"repos by owner","mono","end")+
+    rows.map(([name,set],i)=>{
+      const y=85+39*i;
+      return text(24,y,name.slice(0,19))+text(416,y,set.size,"percent","end")+
+        Array.from({length:Math.min(set.size,11)},(_,j)=>`<circle cx="${212+j*16}" cy="${y-6}" r="6" fill="${[peach,mint,blue,"#c8b5ff"][i]}"/>`).join("");
+    }).join(""));
+}
+
 function upstream(merged) {
   const totals = new Map();
   for (const { repository: { nameWithOwner: name } } of merged) {
@@ -492,14 +551,18 @@ const [repos, graph, merged, articles, ...projects] = await Promise.all([
 
 const cards = {};
 let updated = await readFile(readme, "utf8");
+if (repos) cards.reach = languageReach(repos);
 if (repos) cards.languages = languages(repos);
 if (graph) {
+  cards.pulse = pulse(graph);
   cards.calendar = calendar(graph);
   cards.rhythm = rhythm(graph);
 }
 if (repos && graph) cards.stats = stats(repos, graph);
 if (merged) {
   const city = skyline(merged);
+  cards.turnaround = turnaround(merged);
+  cards.footprint = footprint(merged);
   cards.upstream = upstream(merged);
   cards.skyline = city.svg;
   const station = /(<summary>which stop on the skyline had the most merges\?<\/summary>)[\s\S]*?(?=<\/details>)/;

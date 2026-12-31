@@ -14,7 +14,7 @@
   <a href="mailto:alok16022006@gmail.com"><img alt="email" src="./profile/email.svg"></a>
 </p>
 
-I work on Rizin and build tools for taking software apart. I study at IIIT Jabalpur and teach maths with Jagrati.
+I build developer tools in C, TypeScript and WebAssembly. I ported Rizin to the browser and wrote a plugin that connects its analysis to running Android apps.
 
 ## tools I build
 
@@ -65,6 +65,11 @@ the path can point to the right filename but the wrong binary. in the example ab
 
 </details>
 
+<p align="center">
+  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/turnaround.svg" alt="time to merge. under 24 hours 31, 1–6 days 29, 7–29 days 12, 30+ days 0"></a>
+  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/footprint.svg" alt="across projects. rizinorg 12 repositories, source-academy 2 repositories, luainkernel 1 repositories, IND-Anshuman 1 repositories"></a>
+</p>
+
 ## recently merged
 
 - `24 dec 2026` [luainkernel/lunatik#2846](https://github.com/luainkernel/lunatik/pull/2846) · tests: cover the untested cases of spawn's thread name
@@ -95,6 +100,11 @@ the path can point to the right filename but the wrong binary. in the example ab
   <img width="376" src="./profile/tools.svg" alt="React, FastAPI, PostgreSQL, Docker, Linux and Git">
 </p>
 
+<p align="center">
+  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/reach.svg" alt="language reach. JavaScript in 12 repositories, Python in 10 repositories, CSS in 9 repositories, HTML in 7 repositories, Shell in 5 repositories"></a>
+  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/pulse.svg" alt="last four weeks. 250 contributions in 28 days through 30 dec 2026"></a>
+</p>
+
 ## on GitHub
 
 [![monthly merges. my pull requests merged into other public repos, jan 2026 – 31 dec 2026. jan 0, feb 1, mar 8, apr 9, may 4, jun 6, jul 2, aug 14, sep 0, oct 3, nov 0, dec 7.](./profile/skyline.svg)](https://indalok.github.io/contributions/)
@@ -114,13 +124,3 @@ august 2026 had [14 merged pull requests](https://github.com/search?type=pullreq
 </p>
 
 [![876 contributions. 28 dec 2025 – 31 dec 2026. 171 active days. peak of 81 contributions in a day.](./profile/calendar.svg)](https://github.com/IndAlok?tab=overview)
-
-
-<details>
-<summary>what the numbers count</summary>
-
-[the daily refresh](https://github.com/IndAlok/IndAlok/actions/workflows/readme-cards.yml) is scheduled for 02:23 UTC. if a source is offline, I keep its last snapshot. the project cards count commits by everyone on the default branch over the last 30 days. stars, forks and language bytes in the overview cover my public repositories, excluding forks.
-
-the skyline counts my merged pull requests in other public repositories, by month in UTC. the streaks and calendar use the same dates as my public GitHub graph. the writing links come from [my Medium feed](https://medium.com/feed/@indalok).
-
-</details>
