@@ -101,8 +101,8 @@ the path can point to the right filename but the wrong binary. in the example ab
 </p>
 
 <p align="center">
-  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/reach.svg" alt="language reach. JavaScript in 12 repositories, Python in 10 repositories, CSS in 9 repositories, HTML in 7 repositories, Shell in 5 repositories"></a>
-  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/pulse.svg" alt="last four weeks. 250 contributions in 28 days through 30 dec 2026"></a>
+  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/reach.svg" alt="language reach. JavaScript in 13 repositories, Python in 10 repositories, CSS in 9 repositories, HTML in 7 repositories, Shell in 5 repositories"></a>
+  <a href="https://indalok.github.io/contributions/"><img width="398" src="./profile/pulse.svg" alt="last four weeks. 258 contributions in 28 days through 30 dec 2026"></a>
 </p>
 
 ## on GitHub
@@ -118,9 +118,9 @@ august 2026 had [14 merged pull requests](https://github.com/search?type=pullreq
 
 <p align="center">
   <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/stats.svg" alt="GitHub activity. 834 stars, 82 forks, 70 followers, 17 public repos. stars and forks across public, non-fork repositories. weekly contributions over the last year."></a>
-  <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/languages.svg" alt="languages by code size. TypeScript 37.6%, JavaScript 29.3%, Python 20.0%, HTML 7.4%, Lua 3.6%, other 2.1%"></a>
-  <a href="https://github.com/IndAlok?tab=overview"><img width="398" src="./profile/rhythm.svg" alt="contribution streaks. longest streak of 31 days. activity in 47 of 53 weeks. active days by weekday, mon 27, tue 23, wed 24, thu 22, fri 24, sat 25, sun 26."></a>
+  <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/languages.svg" alt="languages by code size. TypeScript 37.5%, JavaScript 29.4%, Python 20.0%, HTML 7.4%, Lua 3.6%, other 2.1%"></a>
+  <a href="https://github.com/IndAlok?tab=overview"><img width="398" src="./profile/rhythm.svg" alt="contribution streaks. longest streak of 33 days. activity in 47 of 53 weeks. active days by weekday, mon 27, tue 23, wed 25, thu 23, fri 24, sat 25, sun 26."></a>
   <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+is%3Apublic+author%3AIndAlok+-user%3AIndAlok"><img width="398" src="./profile/upstream.svg" alt="merged pull requests. 72 merged into 21 public repos outside my account. rizinorg/rz-frida 21, rizinorg/rizin 19, AbhiTheModder/understand-smali 9, rizinorg/rz-silhouette 3."></a>
 </p>
 
-[![876 contributions. 28 dec 2025 – 31 dec 2026. 171 active days. peak of 81 contributions in a day.](./profile/calendar.svg)](https://github.com/IndAlok?tab=overview)
+[![889 contributions. 28 dec 2025 – 31 dec 2026. 173 active days. peak of 81 contributions in a day.](./profile/calendar.svg)](https://github.com/IndAlok?tab=overview)
