@@ -9,6 +9,21 @@
   .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #adb8d0 }
   .percent { fill: #edf5fb; font-size: 16px }
   .glint { opacity: 0 }
+  @media (prefers-color-scheme: light) {
+    .panel { fill: #f5f6fc; stroke: #ccd2e6 }
+    text, .percent { fill: #18213d }
+    .mono:not(.percent), .quiet { fill: #445273 }
+    [stroke="#2a304a"] { stroke: #c4cce2 }
+    .chart path[stroke] { stroke: #126958 }
+    .chart circle { fill: #126958 }
+    .bar [fill="#a4afff"], circle[fill="#a4afff"] { fill: #5968c7 }
+    .bar [fill="#ffbc87"], circle[fill="#ffbc87"] { fill: #b96029 }
+    .bar [fill="#84e6c0"], circle[fill="#84e6c0"] { fill: #247c6b }
+    .bar [fill="#c8b5ff"], circle[fill="#c8b5ff"] { fill: #8456af }
+    .bar [fill="#8ccaff"], circle[fill="#8ccaff"] { fill: #286fa6 }
+    .bar [fill="#95a0bc"], circle[fill="#95a0bc"] { fill: #616e87 }
+    .bar [stroke="#0b0e1b"] { stroke: #f5f6fc }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .glint { animation: scan 9s ease-in-out infinite }
     .chart, .bar { animation: rise .7s ease-out }
@@ -25,7 +40,7 @@
 <defs>
   <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="439" height="239" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
+<rect class="panel" x=".5" y=".5" width="439" height="239" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
 
 <text x="24" y="38" class="title" text-anchor="start">contribution streaks</text>
 <text x="416" y="37" class="mono" text-anchor="end">last year</text>

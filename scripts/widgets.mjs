@@ -48,7 +48,7 @@ async function repositories() {
     }
     if (!repos.pageInfo.hasNextPage) {
       assert.equal(count, repos.totalCount);
-      assert(languages.size > 0);
+      assert(languages.size > 0 && stars >= 0 && forks >= 0 && data.user.followers.totalCount >= 0);
       return { count, followers: data.user.followers.totalCount, stars, forks, languages };
     }
     cursor = repos.pageInfo.endCursor;
@@ -71,11 +71,14 @@ async function patches() {
   while (true) {
     const { search } = await github(query, { cursor });
     for (const pr of search.nodes) {
-      assert(pr.mergedAt && pr.repository.isPrivate === false);
+      assert(pr.repository.isPrivate === false && Number.isFinite(Date.parse(pr.mergedAt)));
+      assert(/^[\w.-]+\/[\w.-]+$/.test(pr.repository.nameWithOwner) && Number.isInteger(pr.number));
+      assert(pr.title.trim());
       merged.push(pr);
     }
     if (!search.pageInfo.hasNextPage) {
       assert.equal(search.issueCount, merged.length);
+      assert(merged.length, "missing public merges");
       return merged.sort((a, b) => b.mergedAt.localeCompare(a.mergedAt));
     }
     cursor = search.pageInfo.endCursor;
@@ -112,6 +115,7 @@ async function publicCalendar() {
   }
   const total = days.reduce((sum, day) => sum + day.count, 0);
   const summary = html.match(/([\d,]+)\s+contributions?\s+in the last year/);
+  assert(summary, "missing public contribution summary");
   assert.equal(total, Number(summary[1].replaceAll(",", "")));
   return { days, weeks, total };
 }
@@ -139,6 +143,21 @@ function card(title, desc, content, w = 440, h = 240) {
   .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: ${quiet} }
   .percent { fill: #edf5fb; font-size: 16px }
   .glint { opacity: 0 }
+  @media (prefers-color-scheme: light) {
+    .panel { fill: #f5f6fc; stroke: #ccd2e6 }
+    text, .percent { fill: #18213d }
+    .mono:not(.percent), .quiet { fill: #445273 }
+    [stroke="#2a304a"] { stroke: #c4cce2 }
+    .chart path[stroke] { stroke: #126958 }
+    .chart circle { fill: #126958 }
+    .bar [fill="#a4afff"], circle[fill="#a4afff"] { fill: #5968c7 }
+    .bar [fill="#ffbc87"], circle[fill="#ffbc87"] { fill: #b96029 }
+    .bar [fill="#84e6c0"], circle[fill="#84e6c0"] { fill: #247c6b }
+    .bar [fill="#c8b5ff"], circle[fill="#c8b5ff"] { fill: #8456af }
+    .bar [fill="#8ccaff"], circle[fill="#8ccaff"] { fill: #286fa6 }
+    .bar [fill="#95a0bc"], circle[fill="#95a0bc"] { fill: #616e87 }
+    .bar [stroke="#0b0e1b"] { stroke: #f5f6fc }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .glint { animation: scan 9s ease-in-out infinite }
     .chart, .bar { animation: rise .7s ease-out }
@@ -155,7 +174,7 @@ function card(title, desc, content, w = 440, h = 240) {
 <defs>
   <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="${w-1}" height="${h-1}" rx="16" fill="${ink}" stroke="${line}"/>
+<rect class="panel" x=".5" y=".5" width="${w-1}" height="${h-1}" rx="16" fill="${ink}" stroke="${line}"/>
 ${content}
 </svg>\n`;
 }
@@ -220,7 +239,7 @@ function calendar({ days, weeks, total }) {
   const colors = ["#26304d", "#4958a0", "#8290ec", mint, peach];
   const left = ["#161c30", "#242d59", "#3b488c", "#246662", "#955453"];
   const right = ["#20263e", "#344080", "#5666c0", "#43a398", "#ca806b"];
-  const peak = Math.max(1, ...days.map(d => d.count));
+  const peak = Math.max(...days.map(d => d.count));
   const blocks = new Map(), cells = [], labels = [];
   for (const [i, week] of weeks.entries()) {
     const month = week.find(day => day.date.endsWith("-01"));
@@ -231,7 +250,7 @@ function calendar({ days, weeks, total }) {
     cells.push(`<g class="week" style="animation-delay:${i * 58}ms">`);
     for (const [j, day] of week.entries()) {
       const x = 136 + 14*i - 16*j, y = 151 + i + 10*j;
-      const h = 3 + Math.round(78 * Math.sqrt(day.count / peak));
+      const h = 3 + Math.round(78 * Math.sqrt(day.count / (peak || 1)));
       const id = "b" + day.level + "-" + h;
       if (!blocks.has(id)) blocks.set(id, `<g id="${id}" fill="${colors[day.level]}" stroke="${ink}" stroke-width=".55">
 <path d="M-16 10l14 1v${h}l-14-1Z" fill="${left[day.level]}"/>
@@ -312,51 +331,55 @@ ${top.map(([name, count],i) => {
 }).join("\n")}`);
 }
 
-async function projectCards() {
+const featured = [
+  ["IndAlok", "rzweb"],
+  ["rizinorg", "rz-frida"],
+  ["IndAlok", "rzwasi"],
+  ["IndAlok", "require-lens"],
+];
+
+async function projectCard(owner, name) {
   const since = new Date(Date.now() - 30 * 86400000).toISOString();
-  const data = await github(`query ($since: GitTimestamp!) {
-    web: repository(owner: "IndAlok", name: "rzweb") { ...project }
-    frida: repository(owner: "rizinorg", name: "rz-frida") { ...project }
-    wasm: repository(owner: "IndAlok", name: "rzwasi") { ...project }
-    lens: repository(owner: "IndAlok", name: "require-lens") { ...project }
-  }
-  fragment project on Repository {
-    name isPrivate stargazerCount forkCount
-    defaultBranchRef {
-      target { ... on Commit { committedDate history(first: 1, since: $since) { totalCount } } }
+  const { repository } = await github(`query ($owner: String!, $name: String!, $since: GitTimestamp!) {
+    repository(owner: $owner, name: $name) {
+      isPrivate stargazerCount forkCount
+      defaultBranchRef {
+        target { ... on Commit { committedDate history(first: 1, since: $since) { totalCount } } }
+      }
     }
-  }`, { since });
-  const cards = {};
-  for (const { name, isPrivate, stargazerCount, forkCount, defaultBranchRef } of Object.values(data)) {
-    assert.equal(isPrivate, false);
-    const original = await readFile(new URL(`../profile/${name}.svg`, import.meta.url), "utf8");
-    const latest = date({ date: defaultBranchRef.target.committedDate });
-    const commits = defaultBranchRef.target.history.totalCount;
-    const activity = `${number(commits)} commit${commits === 1 ? "" : "s"} in 30 days`;
-    const stars = number(stargazerCount) + (stargazerCount === 1 ? " star" : " stars");
-    const forks = number(forkCount) + (forkCount === 1 ? " fork" : " forks");
-    const title = `${name}, ${stars}, ${forks}. ${activity} on the default branch. latest commit ${latest}.`;
-    cards[name] = original
-      .replace(/id="repo-info">[^<]*/, `id="repo-info">${title}`)
-      .replace(/id="commits">[^<]*/, `id="commits">${activity}`)
-      .replace(/id="latest">[^<]*/, `id="latest">last · ${latest}`)
-      .replace(/id="stars">[^<]*/, `id="stars">${number(stargazerCount)}`)
-      .replace(/id="forks">[^<]*/, `id="forks">${number(forkCount)}`);
-  }
-  return cards;
+  }`, { owner, name, since });
+  const { isPrivate, stargazerCount, forkCount, defaultBranchRef } = repository;
+  assert.equal(isPrivate, false);
+  const original = await readFile(new URL(`../profile/${name}.svg`, import.meta.url), "utf8");
+  const latest = date({ date: defaultBranchRef.target.committedDate });
+  const commits = defaultBranchRef.target.history.totalCount;
+  const activity = `${number(commits)} commit${commits === 1 ? "" : "s"} in 30 days`;
+  const stars = number(stargazerCount) + (stargazerCount === 1 ? " star" : " stars");
+  const forks = number(forkCount) + (forkCount === 1 ? " fork" : " forks");
+  const label = { rzweb: "RzWeb", "require-lens": "Require Lens" }[name] || name;
+  const title = `${label}, ${stars}, ${forks}. ${activity} on the default branch. latest commit ${latest}.`;
+  assert([commits, stargazerCount, forkCount].every(n => Number.isInteger(n) && n >= 0));
+  assert(latest !== "invalid date");
+  for (const id of ["repo-info", "commits", "latest", "stars", "forks"]) assert(original.includes(`id="${id}"`));
+  return original
+    .replace(/id="repo-info">[^<]*/, `id="repo-info">${title}`)
+    .replace(/id="commits">[^<]*/, `id="commits">${activity}`)
+    .replace(/id="latest">[^<]*/, `id="latest">last · ${latest}`)
+    .replace(/id="stars">[^<]*/, `id="stars">${number(stargazerCount)}`)
+    .replace(/id="forks">[^<]*/, `id="forks">${number(forkCount)}`);
 }
 
 const readme = new URL("../README.md", import.meta.url);
-async function recentMerges(merged) {
-  const source = await readFile(readme, "utf8");
+const markdownLabel = value => value.replace(/[^\p{L}\p{N} .,:'’-]/gu, c => `&#${c.codePointAt(0)};`);
+
+function recentMerges(source, merged) {
   const latest = new Map();
   for (const pr of merged) {
     const repo = pr.repository.nameWithOwner;
     if (latest.has(repo)) continue;
-    assert(/^[\w.-]+\/[\w.-]+$/.test(repo) && Number.isInteger(pr.number));
     const title = pr.title.replaceAll(/\s+/g, " ").trim();
     const short = title.length > 77 ? title.slice(0,74).replace(/\s+\S*$/, "") + "…" : title;
-    const safe = short.replace(/[^\p{L}\p{N} .,:'’-]/gu, c => `&#${c.codePointAt(0)};`);
+    const safe = markdownLabel(short);
     latest.set(repo, `- \`${date({ date: pr.mergedAt })}\` [${repo}#${pr.number}](https://github.com/${repo}/pull/${pr.number}) · ${safe}`);
     if (latest.size === 3) break;
   }
@@ -364,29 +387,6 @@ async function recentMerges(merged) {
   assert(section.test(source));
   return source.replace(section, () => "## recently merged\n\n" + [...latest.values()].join("\n") + "\n\n");
 }
-
-const [repos, graph, merged, projects] = await Promise.all([
-  repositories(), publicCalendar(), patches(), projectCards(),
-]);
-const city = skyline(merged);
-const cards = {
-  ...projects,
-  stats: stats(repos, graph),
-  languages: languages(repos),
-  calendar: calendar(graph),
-  rhythm: rhythm(graph),
-  upstream: upstream(merged),
-  skyline: city.svg,
-};
-const content = await writing(await recentMerges(merged));
-const station = /(<summary>which stop on the skyline had the most merges\?<\/summary>)[\s\S]*?(?=<\/details>)/;
-assert(station.test(content));
-const updated = content.replace(station, (_, summary) => summary + "\n\n" + city.answer + "\n\n");
-for (const svg of Object.values(cards)) assert(!/undefined|NaN/.test(svg));
-for (const [name, svg] of Object.entries(cards)) {
-  await writeFile(new URL(`../profile/${name}.svg`, import.meta.url), svg);
-}
-await writeFile(readme, updated);
 
 function skyline(merged) {
   const today = new Date();
@@ -448,34 +448,88 @@ ${buildings.join("\n")}
   return { svg, answer };
 }
 
-async function writing(source) {
-  const section = /^## writing\n[\s\S]*?(?=^## )/m;
-  assert(section.test(source));
+async function writing() {
+  const response = await fetch("https://medium.com/feed/@indalok", { signal: AbortSignal.timeout(12000) });
+  assert(response.ok, `Medium returned ${response.status}`);
+  const xml = await response.text();
+  const entries = [];
+  const topics = {
+    "570c186bfa1a": "rz-frida, week 3 · inspecting a running process",
+    "67d3e4eea88e": "rz-frida, week 2 · connecting to a device",
+    "d3f86aa326d8": "rz-frida, week 1 · building the plugin",
+  };
+  for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const url = new URL(item.match(/<link>([^<]+)<\/link>/)[1].split("?")[0]);
+    assert.equal(url.origin, "https://indalok.medium.com");
+    assert(!url.username && !url.password && !url.hash);
+    assert(/^\/[\p{L}\p{N}-]+$/u.test(decodeURIComponent(url.pathname)));
+    const published = item.match(/<pubDate>([^<]+)<\/pubDate>/)[1];
+    const raw = item.match(/<title>([\s\S]*?)<\/title>/)[1].replace(/^<!\[CDATA\[|\]\]>$/g, "");
+    const label = markdownLabel(raw.replaceAll("&amp;", "&"));
+    entries.push({ date: new Date(published).toISOString(), title: topics[url.pathname.slice(-12)] || label, link: url.href });
+  }
+  assert(entries.length > 0, "empty Medium feed");
+  entries.sort((a, b) => b.date.localeCompare(a.date));
+  const lines = entries.slice(0, 3).map(item => `- \`${date(item)}\` [${item.title}](${item.link})`);
+  return lines.join("\n");
+}
+
+async function refresh(label, request) {
   try {
-    const response = await fetch("https://medium.com/feed/@indalok", { signal: AbortSignal.timeout(12000) });
-    assert(response.ok, `Medium returned ${response.status}`);
-    const xml = await response.text();
-    const entries = [];
-    const topics = {
-      "570c186bfa1a": "rz-frida, week 3 · inspecting a running process",
-      "67d3e4eea88e": "rz-frida, week 2 · connecting to a device",
-      "d3f86aa326d8": "rz-frida, week 1 · building the plugin",
-    };
-    for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
-      const url = new URL(item.match(/<link>([^<]+)<\/link>/)[1].split("?")[0]);
-      assert.equal(url.origin, "https://indalok.medium.com");
-      assert(/^\/[a-zA-Z0-9-]+$/.test(url.pathname));
-      const published = item.match(/<pubDate>([^<]+)<\/pubDate>/)[1];
-      const raw = item.match(/<title>([\s\S]*?)<\/title>/)[1].replace(/^<!\[CDATA\[|\]\]>$/g, "");
-      const label = raw.replaceAll("&amp;", "&").replace(/[^\p{L}\p{N} .,:'’-]/gu, c => `&#${c.codePointAt(0)};`);
-      entries.push({ date: new Date(published).toISOString(), title: topics[url.pathname.slice(-12)] || label, link: url.href });
-    }
-    assert(entries.length > 0, "empty Medium feed");
-    entries.sort((a, b) => b.date.localeCompare(a.date));
-    const lines = entries.slice(0, 3).map(item => `- \`${date(item)}\` [${item.title}](${item.link})`);
-    return source.replace(section, () => "## writing\n\n" + lines.join("\n") + "\n\n[all articles and CTF write-ups](https://indalok.github.io/writing/)\n\n");
+    return await request();
   } catch (error) {
-    console.warn("keeping published articles from the last refresh", error.message);
-    return source;
+    console.warn(`::warning::keeping previous ${label}: ${error.message.split("\n")[0]}`);
   }
 }
+
+const [repos, graph, merged, articles, ...projects] = await Promise.all([
+  refresh("repository data", repositories),
+  refresh("calendar", publicCalendar),
+  refresh("merged pull requests", patches),
+  refresh("articles", writing),
+  ...featured.map(([owner, name]) => refresh(name, () => projectCard(owner, name))),
+]);
+
+const cards = {};
+let updated = await readFile(readme, "utf8");
+if (repos) cards.languages = languages(repos);
+if (graph) {
+  cards.calendar = calendar(graph);
+  cards.rhythm = rhythm(graph);
+}
+if (repos && graph) cards.stats = stats(repos, graph);
+if (merged) {
+  const city = skyline(merged);
+  cards.upstream = upstream(merged);
+  cards.skyline = city.svg;
+  const station = /(<summary>which stop on the skyline had the most merges\?<\/summary>)[\s\S]*?(?=<\/details>)/;
+  assert(station.test(updated));
+  updated = recentMerges(updated, merged).replace(station, (_, summary) => summary + "\n\n" + city.answer + "\n\n");
+}
+if (articles) {
+  const section = /(^## writing\n\n)[\s\S]*?(?=\n\n\[all articles and CTF write-ups\])/m;
+  assert(section.test(updated));
+  updated = updated.replace(section, (_, heading) => heading + articles);
+}
+projects.forEach((svg, i) => {
+  if (svg) cards[featured[i][1]] = svg;
+});
+
+assert(articles || Object.keys(cards).length, "all refreshes failed");
+const alternatives = new Map();
+for (const [name, svg] of Object.entries(cards)) {
+  assert(!/undefined|NaN/.test(svg), name);
+  const heading = svg.match(/<title[^>]*>([^<]+)<\/title>/)[1];
+  const description = svg.match(/<desc[^>]*>([^<]+)<\/desc>/)?.[1];
+  const alt = (description ? heading + ". " + description : heading).replaceAll('"', "&quot;");
+  alternatives.set(`./profile/${name}.svg`, alt);
+}
+updated = updated
+  .replace(/src="([^"]+)" alt="[^"]*"/g, (original, src) =>
+    alternatives.has(src) ? `src="${src}" alt="${alternatives.get(src)}"` : original)
+  .replace(/!\[[^\]]+\]\(([^)]+)\)/g, (original, src) =>
+    alternatives.has(src) ? `![${alternatives.get(src)}](${src})` : original);
+for (const [name, svg] of Object.entries(cards)) {
+  await writeFile(new URL(`../profile/${name}.svg`, import.meta.url), svg);
+}
+await writeFile(readme, updated);

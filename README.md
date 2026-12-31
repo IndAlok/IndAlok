@@ -19,8 +19,8 @@ I work on Rizin and build tools for taking software apart. I study at IIIT Jabal
 ## tools I build
 
 <p align="center">
-  <a href="https://rizin.pages.dev/"><img width="398" src="./profile/rzweb.svg" alt="launch RzWeb and explore a control flow graph"></a>
-  <a href="https://github.com/rizinorg/rz-frida"><img width="398" src="./profile/rz-frida.svg" alt="rz-frida importing Android classes"></a>
+  <a href="https://rizin.pages.dev/"><img width="398" src="./profile/rzweb.svg" alt="RzWeb, 792 stars, 77 forks. 62 commits in 30 days on the default branch. latest commit 30 dec 2026."></a>
+  <a href="https://github.com/rizinorg/rz-frida"><img width="398" src="./profile/rz-frida.svg" alt="rz-frida, 2 stars, 3 forks. 0 commits in 30 days on the default branch. latest commit 27 oct 2026."></a>
 </p>
 
 [RzWeb](https://rizin.pages.dev/) runs Rizin in your browser. follow a branch and read the decompiled code beside it. [source](https://github.com/IndAlok/rzweb)
@@ -28,8 +28,8 @@ I work on Rizin and build tools for taking software apart. I study at IIIT Jabal
 I built [rz-frida](https://github.com/rizinorg/rz-frida) for Google Summer of Code 2026. it imports live Android classes into Rizin so you can compare them with the ones in the APK. [final write-up](https://gist.github.com/IndAlok/432d2b4a60a1a93decc745d54e433cf6)
 
 <p align="center">
-  <a href="https://github.com/IndAlok/rzwasi"><img width="398" src="./profile/rzwasi.svg" alt="rzwasi, the WebAssembly build of Rizin behind RzWeb"></a>
-  <a href="https://github.com/IndAlok/require-lens"><img width="398" src="./profile/require-lens.svg" alt="Require Lens traces how Lua chooses a module"></a>
+  <a href="https://github.com/IndAlok/rzwasi"><img width="398" src="./profile/rzwasi.svg" alt="rzwasi, 12 stars, 1 fork. 38 commits in 30 days on the default branch. latest commit 28 dec 2026."></a>
+  <a href="https://github.com/IndAlok/require-lens"><img width="398" src="./profile/require-lens.svg" alt="Require Lens, 1 star, 0 forks. 39 commits in 30 days on the default branch. latest commit 28 dec 2026."></a>
 </p>
 
 [rzwasi](https://github.com/IndAlok/rzwasi) is the WebAssembly build behind RzWeb. [download a nightly build](https://github.com/IndAlok/rzwasi/releases/tag/nightly)
@@ -97,7 +97,7 @@ the path can point to the right filename but the wrong binary. in the example ab
 
 ## on GitHub
 
-[![my pull requests merged into other public repositories by month, including this month so far](./profile/skyline.svg)](https://indalok.github.io/contributions/)
+[![monthly merges. my pull requests merged into other public repos, jan 2026 – 31 dec 2026. jan 0, feb 1, mar 8, apr 9, may 4, jun 6, jul 2, aug 14, sep 0, oct 3, nov 0, dec 7.](./profile/skyline.svg)](https://indalok.github.io/contributions/)
 
 <details>
 <summary>which stop on the skyline had the most merges?</summary>
@@ -107,19 +107,19 @@ august 2026 had [14 merged pull requests](https://github.com/search?type=pullreq
 </details>
 
 <p align="center">
-  <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/stats.svg" alt="public repositories, stars, forks and followers"></a>
-  <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/languages.svg" alt="languages by bytes across my public repositories, excluding forks"></a>
-  <a href="https://github.com/IndAlok?tab=overview"><img width="398" src="./profile/rhythm.svg" alt="longest contribution streak, active weeks and active days by weekday over the past year"></a>
-  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+is%3Apublic+author%3AIndAlok+-user%3AIndAlok"><img width="398" src="./profile/upstream.svg" alt="my merged pull requests in other public repositories"></a>
+  <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/stats.svg" alt="GitHub activity. 834 stars, 82 forks, 70 followers, 17 public repos. stars and forks across public, non-fork repositories. weekly contributions over the last year."></a>
+  <a href="https://github.com/IndAlok?tab=repositories"><img width="398" src="./profile/languages.svg" alt="languages by code size. TypeScript 37.6%, JavaScript 29.3%, Python 20.0%, HTML 7.4%, Lua 3.6%, other 2.1%"></a>
+  <a href="https://github.com/IndAlok?tab=overview"><img width="398" src="./profile/rhythm.svg" alt="contribution streaks. longest streak of 31 days. activity in 47 of 53 weeks. active days by weekday, mon 27, tue 23, wed 24, thu 22, fri 24, sat 25, sun 26."></a>
+  <a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+is%3Amerged+is%3Apublic+author%3AIndAlok+-user%3AIndAlok"><img width="398" src="./profile/upstream.svg" alt="merged pull requests. 72 merged into 21 public repos outside my account. rizinorg/rz-frida 21, rizinorg/rizin 19, AbhiTheModder/understand-smali 9, rizinorg/rz-silhouette 3."></a>
 </p>
 
-[![a year of contributions, grouped by week](./profile/calendar.svg)](https://github.com/IndAlok?tab=overview)
+[![876 contributions. 28 dec 2025 – 31 dec 2026. 171 active days. peak of 81 contributions in a day.](./profile/calendar.svg)](https://github.com/IndAlok?tab=overview)
 
 
 <details>
 <summary>what the numbers count</summary>
 
-[the daily refresh](https://github.com/IndAlok/IndAlok/actions/workflows/readme-cards.yml) runs at 02:23 UTC. the project cards count commits by everyone on the default branch over the last 30 days. stars, forks and language bytes in the overview cover my public repositories, excluding forks.
+[the daily refresh](https://github.com/IndAlok/IndAlok/actions/workflows/readme-cards.yml) is scheduled for 02:23 UTC. if a source is offline, I keep its last snapshot. the project cards count commits by everyone on the default branch over the last 30 days. stars, forks and language bytes in the overview cover my public repositories, excluding forks.
 
 the skyline counts my merged pull requests in other public repositories, by month in UTC. the streaks and calendar use the same dates as my public GitHub graph. the writing links come from [my Medium feed](https://medium.com/feed/@indalok).
 

@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - run: node --test scripts/widgets.test.mjs
       - run: node scripts/widgets.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}

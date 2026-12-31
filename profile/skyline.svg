@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 906 276" width="900" height="270" role="img" aria-labelledby="title desc">
 <title id="title">monthly merges</title>
-<desc id="desc">my pull requests merged into other public repos, jan 2026 – 30 dec 2026. jan 0, feb 1, mar 8, apr 9, may 4, jun 6, jul 2, aug 14, sep 0, oct 3, nov 0, dec 7.</desc>
+<desc id="desc">my pull requests merged into other public repos, jan 2026 – 31 dec 2026. jan 0, feb 1, mar 8, apr 9, may 4, jun 6, jul 2, aug 14, sep 0, oct 3, nov 0, dec 7.</desc>
 <style>
   text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #edf5fb }
   .title { font-weight: 650; font-size: 25px; letter-spacing: -.5px }
@@ -9,6 +9,21 @@
   .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 14px; fill: #adb8d0 }
   .percent { fill: #edf5fb; font-size: 16px }
   .glint { opacity: 0 }
+  @media (prefers-color-scheme: light) {
+    .panel { fill: #f5f6fc; stroke: #ccd2e6 }
+    text, .percent { fill: #18213d }
+    .mono:not(.percent), .quiet { fill: #445273 }
+    [stroke="#2a304a"] { stroke: #c4cce2 }
+    .chart path[stroke] { stroke: #126958 }
+    .chart circle { fill: #126958 }
+    .bar [fill="#a4afff"], circle[fill="#a4afff"] { fill: #5968c7 }
+    .bar [fill="#ffbc87"], circle[fill="#ffbc87"] { fill: #b96029 }
+    .bar [fill="#84e6c0"], circle[fill="#84e6c0"] { fill: #247c6b }
+    .bar [fill="#c8b5ff"], circle[fill="#c8b5ff"] { fill: #8456af }
+    .bar [fill="#8ccaff"], circle[fill="#8ccaff"] { fill: #286fa6 }
+    .bar [fill="#95a0bc"], circle[fill="#95a0bc"] { fill: #616e87 }
+    .bar [stroke="#0b0e1b"] { stroke: #f5f6fc }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .glint { animation: scan 9s ease-in-out infinite }
     .chart, .bar { animation: rise .7s ease-out }
@@ -25,7 +40,7 @@
 <defs>
   <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="899" height="269" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
+<rect class="panel" x=".5" y=".5" width="899" height="269" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
@@ -34,7 +49,7 @@
   }
 </style>
 <text x="30" y="43" class="title" text-anchor="start">monthly merges</text>
-<text x="870" y="41" class="mono" text-anchor="end">jan 2026 – 30 dec 2026</text>
+<text x="870" y="41" class="mono" text-anchor="end">jan 2026 – 31 dec 2026</text>
 <path fill="#aec4ff" opacity=".76" d="M42 68h2v2h-2ZM179 121h2v2h-2ZM316 99h2v2h-2ZM453 77h2v2h-2ZM590 130h2v2h-2ZM727 108h2v2h-2ZM49 86h2v2h-2ZM186 139h2v2h-2ZM323 117h2v2h-2ZM460 95h2v2h-2ZM597 73h2v2h-2ZM734 126h2v2h-2ZM56 104h2v2h-2ZM193 82h2v2h-2ZM330 135h2v2h-2ZM467 113h2v2h-2ZM604 91h2v2h-2ZM741 69h2v2h-2ZM63 122h2v2h-2ZM200 100h2v2h-2ZM337 78h2v2h-2ZM474 131h2v2h-2ZM611 109h2v2h-2ZM748 87h2v2h-2ZM70 140h2v2h-2ZM207 118h2v2h-2ZM344 96h2v2h-2ZM481 74h2v2h-2ZM618 127h2v2h-2ZM755 105h2v2h-2ZM77 83h2v2h-2ZM214 136h2v2h-2ZM351 114h2v2h-2Z"/>
 <path d="M42 207V182h58V207Z" fill="#253151"/>
 <path d="M42 182h58" stroke="#2a304a" stroke-width="3"/>
