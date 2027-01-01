@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 446 246" width="440" height="240" role="img" aria-labelledby="title desc">
 <title id="title">languages by code size</title>
-<desc id="desc">TypeScript 37.5%, JavaScript 29.4%, Python 20.0%, HTML 7.4%, Lua 3.6%, other 2.1%</desc>
+<desc id="desc">TypeScript 37.3%, JavaScript 29.3%, Python 19.9%, HTML 7.9%, Lua 3.6%, other 2.1%</desc>
 <style>
   text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #edf5fb }
   .title { font-weight: 650; font-size: 21px; letter-spacing: -.5px }
@@ -44,18 +44,18 @@
 
 <text x="24" y="38" class="title" text-anchor="start">languages</text>
 <text x="416" y="37" class="mono" text-anchor="end">18 languages</text>
-<g class="bar"><rect x="24.00" y="63" width="147.08" height="17" fill="#a4afff" stroke="#0b0e1b" stroke-width="2"/>
-<rect x="171.08" y="63" width="115.34" height="17" fill="#ffbc87" stroke="#0b0e1b" stroke-width="2"/>
-<rect x="286.42" y="63" width="78.39" height="17" fill="#84e6c0" stroke="#0b0e1b" stroke-width="2"/>
-<rect x="364.82" y="63" width="29.06" height="17" fill="#c8b5ff" stroke="#0b0e1b" stroke-width="2"/>
-<rect x="393.87" y="63" width="14.08" height="17" fill="#8ccaff" stroke="#0b0e1b" stroke-width="2"/>
-<rect x="407.96" y="63" width="8.04" height="17" fill="#95a0bc" stroke="#0b0e1b" stroke-width="2"/></g>
+<g class="bar"><rect x="24.00" y="63" width="146.26" height="17" fill="#a4afff" stroke="#0b0e1b" stroke-width="2"/>
+<rect x="170.26" y="63" width="114.72" height="17" fill="#ffbc87" stroke="#0b0e1b" stroke-width="2"/>
+<rect x="284.98" y="63" width="77.95" height="17" fill="#84e6c0" stroke="#0b0e1b" stroke-width="2"/>
+<rect x="362.93" y="63" width="30.95" height="17" fill="#c8b5ff" stroke="#0b0e1b" stroke-width="2"/>
+<rect x="393.88" y="63" width="14.00" height="17" fill="#8ccaff" stroke="#0b0e1b" stroke-width="2"/>
+<rect x="407.89" y="63" width="8.11" height="17" fill="#95a0bc" stroke="#0b0e1b" stroke-width="2"/></g>
 <clipPath id="trace"><rect x="24" y="64" width="392" height="15"/></clipPath>
 <g clip-path="url(#trace)"><rect class="glint" width="140" height="330" fill="url(#shine)"/></g>
-<circle cx="29" cy="111" r="5" fill="#a4afff"/><text x="42" y="116" class="" text-anchor="start">TypeScript</text><text x="209" y="116" class="mono percent" text-anchor="end">37.5%</text>
-<circle cx="29" cy="145" r="5" fill="#ffbc87"/><text x="42" y="150" class="" text-anchor="start">JavaScript</text><text x="209" y="150" class="mono percent" text-anchor="end">29.4%</text>
-<circle cx="29" cy="179" r="5" fill="#84e6c0"/><text x="42" y="184" class="" text-anchor="start">Python</text><text x="209" y="184" class="mono percent" text-anchor="end">20.0%</text>
-<circle cx="236" cy="111" r="5" fill="#c8b5ff"/><text x="249" y="116" class="" text-anchor="start">HTML</text><text x="416" y="116" class="mono percent" text-anchor="end">7.4%</text>
+<circle cx="29" cy="111" r="5" fill="#a4afff"/><text x="42" y="116" class="" text-anchor="start">TypeScript</text><text x="209" y="116" class="mono percent" text-anchor="end">37.3%</text>
+<circle cx="29" cy="145" r="5" fill="#ffbc87"/><text x="42" y="150" class="" text-anchor="start">JavaScript</text><text x="209" y="150" class="mono percent" text-anchor="end">29.3%</text>
+<circle cx="29" cy="179" r="5" fill="#84e6c0"/><text x="42" y="184" class="" text-anchor="start">Python</text><text x="209" y="184" class="mono percent" text-anchor="end">19.9%</text>
+<circle cx="236" cy="111" r="5" fill="#c8b5ff"/><text x="249" y="116" class="" text-anchor="start">HTML</text><text x="416" y="116" class="mono percent" text-anchor="end">7.9%</text>
 <circle cx="236" cy="145" r="5" fill="#8ccaff"/><text x="249" y="150" class="" text-anchor="start">Lua</text><text x="416" y="150" class="mono percent" text-anchor="end">3.6%</text>
 <circle cx="236" cy="179" r="5" fill="#95a0bc"/><text x="249" y="184" class="" text-anchor="start">other</text><text x="416" y="184" class="mono percent" text-anchor="end">2.1%</text>
 <text x="24" y="222" class="quiet" text-anchor="start">by code size, excluding forks</text>

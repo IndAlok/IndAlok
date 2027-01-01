@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 906 336" width="900" height="330" role="img" aria-labelledby="title desc">
-<title id="title">889 contributions</title>
-<desc id="desc">28 dec 2025 – 31 dec 2026. 173 active days. peak of 81 contributions in a day.</desc>
+<title id="title">902 contributions</title>
+<desc id="desc">28 dec 2025 – 1 jan 2027. 173 active days. peak of 81 contributions in a day.</desc>
 <style>
   text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #edf5fb }
   .title { font-weight: 650; font-size: 25px; letter-spacing: -.5px }
@@ -42,8 +42,8 @@
 </defs>
 <rect class="panel" x=".5" y=".5" width="899" height="329" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
 
-<text x="30" y="46" class="title" text-anchor="start">889 contributions</text>
-<text x="30" y="73" class="mono" text-anchor="start">28 dec 2025 – 31 dec 2026</text>
+<text x="30" y="46" class="title" text-anchor="start">902 contributions</text>
+<text x="30" y="73" class="mono" text-anchor="start">28 dec 2025 – 1 jan 2027</text>
 <text x="870" y="44" class="mono" text-anchor="end">173 active days</text>
 <defs><g id="b0-3" fill="#26304d" stroke="#0b0e1b" stroke-width=".55">
 <path d="M-16 10l14 1v3l-14-1Z" fill="#161c30"/>
@@ -136,6 +136,14 @@
 <g id="b4-81" fill="#ffbc87" stroke="#0b0e1b" stroke-width=".55">
 <path d="M-16 10l14 1v81l-14-1Z" fill="#955453"/>
 <path d="M-2 11L14 1v81l-16 10Z" fill="#ca806b"/>
+<path d="M0 0l14 1-16 10-14-1Z"/></g>
+<g id="b2-33" fill="#8290ec" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v33l-14-1Z" fill="#3b488c"/>
+<path d="M-2 11L14 1v33l-16 10Z" fill="#5666c0"/>
+<path d="M0 0l14 1-16 10-14-1Z"/></g>
+<g id="b3-35" fill="#84e6c0" stroke="#0b0e1b" stroke-width=".55">
+<path d="M-16 10l14 1v35l-14-1Z" fill="#246662"/>
+<path d="M-2 11L14 1v35l-16 10Z" fill="#43a398"/>
 <path d="M0 0l14 1-16 10-14-1Z"/></g></defs>
 <g class="week" style="animation-delay:0ms">
 <use xlink:href="#b0-3" x="136" y="148"/>
@@ -609,8 +617,9 @@
 <use xlink:href="#b1-12" x="864" y="191"/>
 <use xlink:href="#b2-30" x="848" y="183"/>
 <use xlink:href="#b4-81" x="832" y="142"/>
-<use xlink:href="#b2-28" x="816" y="205"/>
-<use xlink:href="#b1-22" x="800" y="221"/>
+<use xlink:href="#b2-33" x="816" y="200"/>
+<use xlink:href="#b3-35" x="800" y="208"/>
+<use xlink:href="#b0-3" x="784" y="250"/>
 </g>
 <clipPath id="trace"><rect x="702" y="60" width="115" height="13" rx="2"/></clipPath>
 <g clip-path="url(#trace)"><rect class="glint" width="140" height="330" fill="url(#shine)"/></g>

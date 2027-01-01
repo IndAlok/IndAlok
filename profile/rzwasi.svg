@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="459" viewBox="-4 -5 648 469" role="img" aria-labelledby="repo-info">
-<title id="repo-info">rzwasi, 12 stars, 1 fork. 38 commits in 30 days on the default branch. latest commit 28 dec 2026.</title>
+<title id="repo-info">rzwasi, 12 stars, 1 fork. 37 commits in 30 days on the default branch. latest commit 28 dec 2026.</title>
 <style>
   text { font: 22px monospace; fill: #fcf8ff }
   .title { font: bold 32px Arial,sans-serif }
@@ -57,7 +57,7 @@
 <path fill="#14192c" d="M0 392h640v47q0 20-20 20H20q-20 0-20-20Z"/>
 <path stroke="#333d58" d="M0 392h640"/>
 <g font-size="21" font-family="monospace" fill="#c6d0e7">
-  <text x="26" y="433" id="commits">38 commits in 30 days</text>
+  <text x="26" y="433" id="commits">37 commits in 30 days</text>
   <text x="614" y="433" text-anchor="end" id="latest">last · 28 dec 2026</text>
 </g>
 </svg>
