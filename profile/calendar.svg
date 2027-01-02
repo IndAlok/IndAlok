@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 -3 906 336" width="900" height="330" role="img" aria-labelledby="title desc">
-<title id="title">902 contributions</title>
-<desc id="desc">28 dec 2025 – 1 jan 2027. 173 active days. peak of 81 contributions in a day.</desc>
+<title id="title">905 contributions</title>
+<desc id="desc">28 dec 2025 – 2 jan 2027. 174 active days. peak of 81 contributions in a day.</desc>
 <style>
   text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #edf5fb }
   .title { font-weight: 650; font-size: 25px; letter-spacing: -.5px }
@@ -42,9 +42,9 @@
 </defs>
 <rect class="panel" x=".5" y=".5" width="899" height="329" rx="16" fill="#0b0e1b" stroke="#2a304a"/>
 
-<text x="30" y="46" class="title" text-anchor="start">902 contributions</text>
-<text x="30" y="73" class="mono" text-anchor="start">28 dec 2025 – 1 jan 2027</text>
-<text x="870" y="44" class="mono" text-anchor="end">173 active days</text>
+<text x="30" y="46" class="title" text-anchor="start">905 contributions</text>
+<text x="30" y="73" class="mono" text-anchor="start">28 dec 2025 – 2 jan 2027</text>
+<text x="870" y="44" class="mono" text-anchor="end">174 active days</text>
 <defs><g id="b0-3" fill="#26304d" stroke="#0b0e1b" stroke-width=".55">
 <path d="M-16 10l14 1v3l-14-1Z" fill="#161c30"/>
 <path d="M-2 11L14 1v3l-16 10Z" fill="#20263e"/>
@@ -619,7 +619,8 @@
 <use xlink:href="#b4-81" x="832" y="142"/>
 <use xlink:href="#b2-33" x="816" y="200"/>
 <use xlink:href="#b3-35" x="800" y="208"/>
-<use xlink:href="#b0-3" x="784" y="250"/>
+<use xlink:href="#b1-18" x="784" y="235"/>
+<use xlink:href="#b0-3" x="768" y="260"/>
 </g>
 <clipPath id="trace"><rect x="702" y="60" width="115" height="13" rx="2"/></clipPath>
 <g clip-path="url(#trace)"><rect class="glint" width="140" height="330" fill="url(#shine)"/></g>

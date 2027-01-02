@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="459" viewBox="-4 -5 648 469" role="img" aria-labelledby="repo-info" color="#f1f6ff" font-size="21" font-family="monospace">
-<title id="repo-info">RzWeb, 798 stars, 78 forks. 61 commits in 30 days on the default branch. latest commit 30 dec 2026.</title>
+<title id="repo-info">RzWeb, 799 stars, 78 forks. 60 commits in 30 days on the default branch. latest commit 30 dec 2026.</title>
 <style>@media (prefers-reduced-motion: no-preference) {
     .branch { animation: branch 3s linear infinite }
     .match { animation: match 3s infinite }
@@ -20,7 +20,7 @@
 <rect width="640" height="404" rx="20" fill="url(#glow)"/><rect width="640" height="404" rx="20" fill="url(#grid)"/>
 <text x="26" y="43" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="white">RzWeb</text><g font-size="24" font-weight="bold" fill="#f3f5ff">
   <path d="M317 18l4 8 9 1-6.5 6.5 1.6 9-8.1-4.2-8.1 4.2 1.6-9L304 27l9-1Z" fill="#ffbc87"/>
-  <text x="342" y="40" id="stars">798</text>
+  <text x="342" y="40" id="stars">799</text>
   <g transform="translate(452 19)" stroke="#b6c3ff" stroke-width="2.5" fill="none">
     <circle cx="3" cy="3" r="3"/><circle cx="21" cy="3" r="3"/><circle cx="12" cy="22" r="3"/>
     <path d="M3 6v3q0 3 3 3h12q3 0 3-3V6m-9 6v7"/>
@@ -31,7 +31,7 @@
 <svg viewBox="0 0 640 400" fill="currentColor" width="560" x="40" height="350" y="44"><path d="M320 0V56M320 194V230H157V268M157 230H483V268M157 366V384H483V366M320 384V410" stroke="#7ba7ff" stroke-width="2" fill="none"></path><path d="M320 194V230H483V268" fill="none" stroke="#64ffe1" stroke-width="3"></path><path d="M150 256h14l-7 10z" fill="#7ba7ff"></path><path d="M476 256h14l-7 10z" fill="#64ffe1"></path><g class="branch" fill="#b5fff1"><circle cx="320" cy="194" r="15" opacity=".25"></circle><circle cx="320" cy="194" r="6"></circle></g><rect x="114" y="42" width="412" height="152" rx="10" fill="#08132a" stroke="#90b7ff" stroke-width="2"></rect><path d="M114 86V52q0-10 10-10h392q10 0 10 10v34" fill="#3267eb"></path><text x="135" y="71" font-weight="bold">sym.find_light</text><text x="504" y="71" text-anchor="end">0x401265</text><path d="M116 153H524V184H116Z" fill="#172f61"></path><text x="135" y="115" fill="#93a9ce">40126b<tspan x="242" fill="#76ddff">call</tspan><tspan x="315" fill="#eef7ff">sym.imp.strcmp</tspan></text><text x="135" y="145" fill="#93a9ce">401271<tspan x="242" fill="#76ddff">test</tspan><tspan x="315" fill="#eef7ff">eax, eax</tspan></text><text x="135" y="175" fill="#93a9ce">401273<tspan x="242" fill="#76ddff">jz</tspan><tspan x="315" fill="#64ffe1">0x40128b</tspan></text><g transform="translate(28 268)"><rect width="258" height="98" rx="9" fill="#08132a" stroke="#6089d1" stroke-width="2"></rect><text x="20" y="34" fill="#a4bcff">0x401275</text><path d="M0 47H258" stroke="#92bfff" opacity=".35"></path><text x="20" y="79"><tspan fill="#76ddff">add</tspan><tspan x="109">ebx, 0x1</tspan></text></g><g transform="translate(354 268)"><rect width="258" height="98" rx="9" fill="#08132a" stroke="#64ffe1" stroke-width="2"></rect><rect class="match" width="258" height="98" rx="9" fill="#3dffdd" opacity=".12"></rect><text x="20" y="34" fill="#64ffe1">0x40128b</text><path d="M0 47H258" stroke="#92bfff" opacity=".35"></path><text x="20" y="79"><tspan fill="#76ddff">movsxd</tspan><tspan x="109">rax, ebx</tspan></text></g></svg><path fill="#14192c" d="M0 392h640v47q0 20-20 20H20q-20 0-20-20Z"/>
 <path stroke="#333d58" d="M0 392h640"/>
 <g font-size="21" font-family="monospace" fill="#c6d0e7">
-  <text x="26" y="433" id="commits">61 commits in 30 days</text>
+  <text x="26" y="433" id="commits">60 commits in 30 days</text>
   <text x="614" y="433" text-anchor="end" id="latest">last · 30 dec 2026</text>
 </g>
 </svg>
